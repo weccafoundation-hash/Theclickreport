@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Politics - The Click Report</title>
+    <meta name="description"
+        content="Read the latest political news, policy debates, governance analysis, election updates, and public affairs stories on The Click Report." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0f3b7a;
+            --primary-dark: #0b2f62;
+            --accent: #c61f26;
+            --accent-dark: #a8171d;
+            --gold: #e0b24b;
+            --text: #1e2430;
+            --muted: #687385;
+            --bg: #eef1f5;
+            --white: #ffffff;
+            --border: #d8dee8;
+            --shadow: 0 10px 30px rgba(15, 59, 122, .08);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --container: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: linear-gradient(180deg, #f6f8fb 0%, #eef2f7 100%);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: min(100% - 32px, var(--container));
+            margin-inline: auto;
+        }
+
+        .topbar {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: var(--white);
+            border-bottom: 4px solid #d7dde7;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            min-height: 82px;
+            padding: 10px 0;
+        }
+
+        .left-cluster,
+        .right-cluster {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex: 1;
+        }
+
+        .right-cluster {
+            justify-content: flex-end;
+        }
+
+        .brand-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-width: 260px;
+        }
+
+        .brand {
+            font-weight: 900;
+            font-size: 2rem;
+            letter-spacing: .4px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .brand .blue {
+            color: #f4f7ff;
+        }
+
+        .brand .red {
+            color: #ff4040;
+        }
+
+        .tagline {
+            margin-top: 4px;
+            font-size: .9rem;
+            color: #d7e4ff;
+            font-weight: 600;
+        }
+
+        .menu-btn,
+        .icon-btn,
+        .audio-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--white);
+            font-weight: 700;
+            font-size: .94rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .menu-btn:hover,
+        .icon-btn:hover,
+        .audio-btn:hover {
+            opacity: .82;
+            transform: translateY(-1px);
+        }
+
+        .hamburger {
+            width: 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            height: 3px;
+            width: 100%;
+            background: var(--white);
+            border-radius: 50px;
+        }
+
+        .quick-links {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .quick-links a {
+            font-size: .9rem;
+            font-weight: 700;
+            color: #e9f0ff;
+            padding: 8px 10px;
+            border-radius: 999px;
+            transition: .25s ease;
+        }
+
+        .quick-links a:hover,
+        .quick-links a.active {
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+        }
+
+        .icon-btn svg,
+        .audio-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .audio-btn {
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, .12);
+            border: 1px solid rgba(255, 255, 255, .15);
+            border-radius: 999px;
+        }
+
+        .mobile-drawer {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: min(320px, 88vw);
+            background: #102e5f;
+            color: #fff;
+            padding: 26px 20px;
+            transform: translateX(-100%);
+            transition: .35s ease;
+            z-index: 1200;
+            box-shadow: 20px 0 40px rgba(0, 0, 0, .18);
+        }
+
+        .mobile-drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 16, 32, .45);
+            opacity: 0;
+            pointer-events: none;
+            transition: .25s ease;
+            z-index: 1100;
+        }
+
+        .drawer-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .drawer-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .drawer-nav {
+            display: grid;
+            gap: 12px;
+        }
+
+        .drawer-nav a {
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .06);
+            font-weight: 700;
+        }
+
+        .ticker-wrap {
+            margin-top: 16px;
+        }
+
+        .ticker {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .ticker-label {
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            font-weight: 800;
+            padding: 14px 18px;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            font-size: .92rem;
+        }
+
+        .ticker-track {
+            overflow: hidden;
+            position: relative;
+            padding: 0 18px;
+            white-space: nowrap;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: tickerMove 18s linear infinite;
+            color: #23314d;
+            font-weight: 700;
+            font-size: .98rem;
+        }
+
+        @keyframes tickerMove {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .page-hero {
+            margin-top: 18px;
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 18px;
+        }
+
+        .page-hero-main,
+        .page-hero-side {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .page-hero-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 390px;
+        }
+
+        .page-hero-copy {
+            padding: 34px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(180deg, #fdfefe 0%, #f6f8fc 100%);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            width: max-content;
+            background: #fff4f4;
+            color: var(--accent-dark);
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: .78rem;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .page-hero-copy h1 {
+            font-family: "Merriweather", serif;
+            font-size: 2.5rem;
+            line-height: 1.1;
+            color: #18345f;
+            margin-bottom: 16px;
+        }
+
+        .page-hero-copy p {
+            color: #516076;
+            font-size: 1.03rem;
+            margin-bottom: 22px;
+            max-width: 560px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 18px;
+            border-radius: 12px;
+            font-weight: 800;
+            transition: .25s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            box-shadow: 0 8px 18px rgba(198, 31, 38, .22);
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: var(--accent);
+            border: 1px solid var(--border);
+        }
+
+        .page-hero-image {
+            min-height: 100%;
+            background:
+                linear-gradient(rgba(13, 37, 79, .08), rgba(13, 37, 79, .08)),
+                url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+        }
+
+        .page-hero-side {
+            padding: 22px;
+            background: linear-gradient(180deg, #fff 0%, #f8fafd 100%);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--white);
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            padding: 12px 14px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            font-size: .9rem;
+            letter-spacing: .4px;
+            font-weight: 900;
+        }
+
+        .topic-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .topic-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: #fff;
+            transition: .25s ease;
+            font-weight: 700;
+            color: #1d3152;
+        }
+
+        .topic-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .topic-item span {
+            color: var(--muted);
+            font-size: .9rem;
+            font-weight: 600;
+        }
+
+        .main-layout {
+            margin-top: 22px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 340px;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .content-area {
+            display: grid;
+            gap: 18px;
+        }
+
+        .filter-bar {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .filter-pills {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: #284468;
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: .9rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .filter-pill.active,
+        .filter-pill:hover {
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .sort-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .sort-box label {
+            font-weight: 700;
+            color: #4e5d74;
+        }
+
+        .sort-box select {
+            height: 44px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0 14px;
+            background: #fff;
+            font-weight: 700;
+            color: #1f3354;
+            outline: none;
+        }
+
+        .featured-row {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 18px;
+        }
+
+        .featured-story,
+        .mini-feature {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .featured-story .thumb {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-story .thumb img,
+        .mini-feature .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tag {
+            position: absolute;
+            left: 14px;
+            top: 14px;
+            background: rgba(198, 31, 38, .92);
+            color: #fff;
+            padding: 7px 10px;
+            border-radius: 999px;
+            font-size: .72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+
+        .featured-story .body {
+            padding: 22px;
+        }
+
+        .featured-story h2 {
+            font-family: "Merriweather", serif;
+            color: #18345f;
+            font-size: 1.9rem;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .featured-story p {
+            color: #637086;
+            margin-bottom: 14px;
+        }
+
+        .meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            color: #778295;
+            font-size: .86rem;
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        .mini-feature {
+            display: grid;
+            grid-template-rows: 220px auto;
+        }
+
+        .mini-feature .body {
+            padding: 20px;
+        }
+
+        .mini-feature h3 {
+            color: #1f3558;
+            font-size: 1.18rem;
+            margin-bottom: 10px;
+            line-height: 1.35;
+        }
+
+        .mini-feature p {
+            color: #67748a;
+            font-size: .95rem;
+            margin-bottom: 12px;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .article-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: .3s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .article-thumb {
+            height: 230px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .45s ease;
+        }
+
+        .article-card:hover .article-thumb img {
+            transform: scale(1.05);
+        }
+
+        .article-body {
+            padding: 20px;
+        }
+
+        .article-body h3 {
+            color: #1e3153;
+            font-size: 1.18rem;
+            line-height: 1.35;
+            margin-bottom: 10px;
+        }
+
+        .article-body p {
+            color: #697488;
+            font-size: .95rem;
+            margin-bottom: 14px;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            font-weight: 800;
+            font-size: .92rem;
+        }
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .page-btn {
+            min-width: 44px;
+            height: 44px;
+            padding: 0 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: #1f3558;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .page-btn.active,
+        .page-btn:hover {
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .sidebar {
+            display: grid;
+            gap: 18px;
+            position: sticky;
+            top: 110px;
+        }
+
+        .sidebar-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: .88rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            margin-bottom: 16px;
+        }
+
+        .trending-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .trending-item {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition: .25s ease;
+        }
+
+        .trending-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .trend-num {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            color: var(--accent);
+            background: #fff4f4;
+            border: 1px solid #ffd9dc;
+        }
+
+        .trending-item h4 {
+            color: #1d3152;
+            font-size: .98rem;
+            line-height: 1.35;
+            margin-bottom: 4px;
+        }
+
+        .trending-item p {
+            color: #6d7789;
+            font-size: .88rem;
+        }
+
+        .watch-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .watch-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #edf1f6;
+        }
+
+        .watch-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .watch-item strong {
+            color: #1f3558;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .watch-item span {
+            color: #7a8597;
+            font-size: .88rem;
+        }
+
+        .status {
+            color: var(--accent-dark);
+            font-weight: 800;
+            background: #fff4f4;
+            padding: 7px 10px;
+            border-radius: 999px;
+            font-size: .82rem;
+            white-space: nowrap;
+        }
+
+        .newsletter {
+            background: linear-gradient(135deg, var(--accent-dark), #e32830);
+            color: #fff;
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .newsletter h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .newsletter p {
+            color: #d8e6ff;
+            font-size: .94rem;
+            margin-bottom: 14px;
+        }
+
+        .newsletter input {
+            width: 100%;
+            height: 48px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            padding: 0 14px;
+            margin-bottom: 10px;
+        }
+
+        .newsletter button {
+            width: 100%;
+            height: 48px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: 28px;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            padding: 30px 0 40px;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            text-align: center;
+        }
+
+        .socials {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .socials a {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(180deg, #ffffff, #edf3fb);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            color: var(--accent);
+            font-weight: 900;
+            transition: .25s ease;
+        }
+
+        .socials a:hover {
+            transform: translateY(-3px);
+            color: var(--accent);
+        }
+
+        .footer-note {
+            color: #6d788b;
+            font-weight: 600;
+            font-size: .95rem;
+        }
+
+        .floating-audio-panel {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 1001;
+            width: min(360px, calc(100vw - 28px));
+            background: #fff;
+            border: 1px solid var(--border);
+            box-shadow: 0 18px 50px rgba(15, 59, 122, .18);
+            border-radius: 18px;
+            overflow: hidden;
+            transform: translateY(130%);
+            transition: .35s ease;
+        }
+
+        .floating-audio-panel.show {
+            transform: translateY(0);
+        }
+
+        .floating-audio-head {
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .floating-audio-head h4 {
+            font-size: 1rem;
+        }
+
+        .floating-audio-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .floating-audio-body {
+            padding: 16px;
+        }
+
+        .floating-audio-body p {
+            color: #5e6a80;
+            margin-bottom: 12px;
+            font-size: .94rem;
+        }
+
+        audio {
+            width: 100%;
+        }
+
+        @media (max-width: 1100px) {
+
+            .page-hero,
+            .main-layout,
+            .featured-row {
+                grid-template-columns: 1fr;
+            }
+
+            .page-hero-main {
+                grid-template-columns: 1fr;
+            }
+
+            .page-hero-image {
+                min-height: 320px;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .topbar-inner {
+                flex-wrap: wrap;
+            }
+
+            .left-cluster,
+            .right-cluster {
+                flex: unset;
+            }
+
+            .brand-wrap {
+                order: -1;
+                width: 100%;
+            }
+
+            .quick-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .ticker {
+                grid-template-columns: 1fr;
+            }
+
+            .ticker-label {
+                text-align: center;
+            }
+
+            .page-hero-copy h1 {
+                font-size: 2rem;
+            }
+
+            .featured-story h2 {
+                font-size: 1.5rem;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-bar {
+                align-items: flex-start;
+            }
+
+            .right-cluster .icon-btn span {
+                display: none;
+            }
+
+            .audio-btn span {
+                display: none;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .page-hero-copy {
+                padding: 24px 18px;
+            }
+
+            .page-hero-copy h1 {
+                font-size: 1.72rem;
+            }
+
+            .brand {
+                font-size: 1.55rem;
+            }
+
+            .tagline {
+                font-size: .78rem;
+            }
+
+            .featured-story .thumb {
+                height: 220px;
+            }
+
+            .article-thumb {
+                height: 200px;
+            }
+        }
+
+        .long-article {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 34px 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .long-article h2 {
+            font-family: "Merriweather", serif;
+            color: #18345f;
+            font-size: 2.1rem;
+            line-height: 1.25;
+            margin: 0 0 16px;
+        }
+
+        .long-article p {
+            color: #334158;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .long-article h3 {
+            color: #1e3153;
+            font-size: 1.4rem;
+            margin: 32px 0 14px;
+        }
+
+        .long-article blockquote {
+            margin: 26px 0;
+            padding: 22px 22px 22px 20px;
+            border-left: 5px solid var(--accent);
+            background: linear-gradient(180deg, #fff8f8 0%, #fff 100%);
+            border-radius: 14px;
+            color: #21314d;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .article-header-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: #6d7789;
+            font-weight: 600;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .article-hero-img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 26px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <aside class="mobile-drawer" id="mobileDrawer">
+        <div class="drawer-head">
+            <strong>Menu</strong>
+            <button class="drawer-close" id="drawerClose">&times;</button>
+        </div>
+        <nav class="drawer-nav">
+            <a href="index.html">Home</a>
+            <a href="politics.html">Politics</a>
+            <a href="category.html">Business</a>
+            <a href="tech.html">Technology</a>
+            <a href="#">Sports</a>
+            <a href="audio.html">Audio Reports</a>
+            <a href="video.html">Videos</a>
+            <a href="#">Contact</a>
+        </nav>
+    </aside>
+
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="left-cluster">
+                <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span>MENU</span>
+                </button>
+
+                <nav class="quick-links">
+                    <a href="index.html">Home</a>
+                    <a href="politics.html" class="active">Politics</a>
+                    <a href="category.html">Business</a>
+                    <a href="tech.html">Tech</a>
+                    <a href="#">Sports</a>
+                </nav>
+            </div>
+
+            <div class="brand-wrap">
+                <div class="brand">
+                    <span class="blue">THE CLICK</span> <span class="red">REPORT</span>
+                </div>
+                <div class="tagline">Your 360° View of the News</div>
+            </div>
+
+            <div class="right-cluster">
+                <button class="audio-btn" id="audioToggle">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02zm0-7v2.06c2.89.86 5 3.54 5 6.94s-2.11 6.08-5 6.94V23c4.01-.91 7-4.49 7-9s-2.99-8.09-7-9z" />
+                    </svg>
+                    <span>Audio</span>
+                </button>
+
+                <button class="icon-btn" aria-label="Search">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16a6.471 6.471 0 004.23-1.57l.27.28v.79L20 21.5 21.5 20 15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                    </svg>
+                    <span>Search</span>
+                </button>
+
+                <button class="icon-btn" aria-label="Log in">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z" />
+                    </svg>
+                    <span>Log In</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="ticker-wrap container">
+            <div class="ticker">
+                <div class="ticker-label">Breaking News</div>
+                <div class="ticker-track">
+                    <div class="ticker-content">
+                        Senate debates electoral reform bill amid rising public interest &nbsp;&nbsp;&nbsp; •
+                        &nbsp;&nbsp;&nbsp;
+                        Lawmakers push for stronger accountability and transparency &nbsp;&nbsp;&nbsp; •
+                        &nbsp;&nbsp;&nbsp;
+                        Governance reforms remain central to national conversation &nbsp;&nbsp;&nbsp; •
+                        &nbsp;&nbsp;&nbsp;
+                        Political analysts weigh implications for future elections
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container page-hero">
+            <article class="page-hero-main">
+                <div class="page-hero-copy">
+                    <span class="eyebrow">Category Page</span>
+                    <h1>Politics, Governance, Policy and Public Affairs</h1>
+                    <p>
+                        Follow the latest political headlines, senate debates, governance reforms, election
+                        developments, policy analysis, and accountability stories from Nigeria, Africa, and the wider
+                        world.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#" class="btn btn-primary">Latest Political Stories</a>
+                        <a href="#" class="btn btn-outline">Listen to Political Brief</a>
+                    </div>
+                </div>
+                <div class="page-hero-image"></div>
+            </article>
+
+            <aside class="page-hero-side">
+                <div class="panel-title">Popular Topics</div>
+
+                <div class="topic-list">
+                    <a href="#" class="topic-item">
+                        <strong>Senate</strong>
+                        <span>18 Stories</span>
+                    </a>
+                    <a href="#" class="topic-item">
+                        <strong>Elections</strong>
+                        <span>24 Stories</span>
+                    </a>
+                    <a href="#" class="topic-item">
+                        <strong>Governance</strong>
+                        <span>15 Stories</span>
+                    </a>
+                    <a href="#" class="topic-item">
+                        <strong>Policy</strong>
+                        <span>20 Stories</span>
+                    </a>
+                    <a href="#" class="topic-item">
+                        <strong>Public Affairs</strong>
+                        <span>12 Stories</span>
+                    </a>
+                </div>
+            </aside>
+        </section>
+
+        <section class="container main-layout">
+            <div class="content-area">
+
+                <div class="filter-bar">
+                    <div class="filter-pills">
+                        <button class="filter-pill active">All</button>
+                        <button class="filter-pill">Senate</button>
+                        <button class="filter-pill">Elections</button>
+                        <button class="filter-pill">Governance</button>
+                        <button class="filter-pill">Policy</button>
+                        <button class="filter-pill">Public Affairs</button>
+                    </div>
+
+                    <div class="sort-box">
+                        <label for="sortNews">Sort by:</label>
+                        <select id="sortNews">
+                            <option>Latest</option>
+                            <option>Most Read</option>
+                            <option>Trending</option>
+                            <option>Editor’s Pick</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="featured-row">
+                    <article class="featured-story">
+                        <div class="thumb">
+                            <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80"
+                                alt="Featured politics story">
+                            <span class="tag">Featured</span>
+                        </div>
+                        <div class="body">
+                            <h2>Senate Debates Electoral Reform Bill Amid Rising Calls for Transparency</h2>
+                            <p>
+                                Lawmakers continue deliberations on proposed electoral changes as civil society groups,
+                                political observers, and citizens push for stronger transparency, accountability, and
+                                institutional trust.
+                            </p>
+                            <div class="meta">
+                                <span>By Political Desk</span>
+                                <span>7 mins read • Today</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="mini-feature">
+                        <div class="thumb">
+                            <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1000&q=80"
+                                alt="Mini featured story">
+                        </div>
+                        <div class="body">
+                            <h3>Policy Analysts Weigh the Long-Term Impact of Governance Reforms</h3>
+                            <p>Experts say implementation, public trust, and institutional discipline will define
+                                whether reforms deliver real results.</p>
+                            <div class="meta">
+                                <span>5 mins read</span>
+                                <span>Today</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="articles-grid">
+                    <article class="article-card">
+                        <div class="article-thumb">
+                            <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1000&q=80"
+                                alt="Article image">
+                            <span class="tag">Senate</span>
+                        </div>
+                        <div class="article-body">
+                            <h3>Lawmakers Review Electoral Processes as Public Scrutiny Intensifies</h3>
+                            <p>Stakeholders are calling for rules that improve credibility, protect votes, and
+                                strengthen trust in the democratic process.</p>
+                            <div class="meta">
+                                <span>6 mins read</span>
+                                <span>Today</span>
+                            </div>
+                            <br>
+                            <a href="#" class="read-more">Read Story →</a>
+                        </div>
+                    </article>
+
+                    <article class="article-card">
+                        <div class="article-thumb">
+                            <img src="https://images.unsplash.com/photo-1575320181282-9afab399332c?auto=format&fit=crop&w=1000&q=80"
+                                alt="Article image">
+                            <span class="tag">Governance</span>
+                        </div>
+                        <div class="article-body">
+                            <h3>Public Institutions Face Renewed Pressure to Improve Accountability Standards</h3>
+                            <p>Observers say citizens increasingly want visible reforms, clearer communication, and
+                                measurable governance outcomes.</p>
+                            <div class="meta">
+                                <span>5 mins read</span>
+                                <span>Today</span>
+                            </div>
+                            <br>
+                            <a href="#" class="read-more">Read Story →</a>
+                        </div>
+                    </article>
+
+                    <article class="article-card">
+                        <div class="article-thumb">
+                            <img src="https://images.unsplash.com/photo-1523995462485-3d171b5c8fa9?auto=format&fit=crop&w=1000&q=80"
+                                alt="Article image">
+                            <span class="tag">Policy</span>
+                        </div>
+                        <div class="article-body">
+                            <h3>New Policy Conversations Focus on Delivery, Not Just Announcements</h3>
+                            <p>Citizens and analysts say the real test of reform lies in implementation, local impact,
+                                and institutional follow-through.</p>
+                            <div class="meta">
+                                <span>4 mins read</span>
+                                <span>Today</span>
+                            </div>
+                            <br>
+                            <a href="#" class="read-more">Read Story →</a>
+                        </div>
+                    </article>
+
+                    <article class="article-card">
+                        <div class="article-thumb">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80"
+                                alt="Article image">
+                            <span class="tag">Elections</span>
+                        </div>
+                        <div class="article-body">
+                            <h3>Election Watchers Call for Stronger Systems Ahead of Future Poll Cycles</h3>
+                            <p>Attention is shifting to technology, independent oversight, and improved voter confidence
+                                mechanisms.</p>
+                            <div class="meta">
+                                <span>6 mins read</span>
+                                <span>Today</span>
+                            </div>
+                            <br>
+                            <a href="#" class="read-more">Read Story →</a>
+                        </div>
+                    </article>
+
+                    <article class="article-card">
+                        <div class="article-thumb">
+                            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1000&q=80"
+                                alt="Article image">
+                            <span class="tag">Public Affairs</span>
+                        </div>
+                        <div class="article-body">
+                            <h3>Civic Groups Demand More Open Dialogue Between Government and Citizens</h3>
+                            <p>Many believe transparent engagement is central to rebuilding trust and reducing public
+                                frustration with institutions.</p>
+                            <div class="meta">
+                                <span>5 mins read</span>
+                                <span>Yesterday</span>
+                            </div>
+                            <br>
+                            <a href="#" class="read-more">Read Story →</a>
+                        </div>
+                    </article>
+
+                    <article class="article-card">
+                        <div class="article-thumb">
+                            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=80"
+                                alt="Article image">
+                            <span class="tag">Governance</span>
+                        </div>
+                        <div class="article-body">
+                            <h3>Political Climate Shifts as Citizens Focus More on Performance and Delivery</h3>
+                            <p>There is growing demand for leadership defined by practical outcomes rather than rhetoric
+                                alone.</p>
+                            <div class="meta">
+                                <span>6 mins read</span>
+                                <span>Yesterday</span>
+                            </div>
+                            <br>
+                            <a href="#" class="read-more">Read Story →</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn">Prev</button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">4</button>
+                    <button class="page-btn">Next</button>
+                </div>
+
+            </div>
+
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <div class="sidebar-title">Trending Now</div>
+
+                    <div class="trending-list">
+                        <a href="#" class="trending-item">
+                            <div class="trend-num">1</div>
+                            <div>
+                                <h4>Senate Debates Electoral Reform Bill</h4>
+                                <p>The story leading political discussion across public and policy circles.</p>
+                            </div>
+                        </a>
+
+                        <a href="#" class="trending-item">
+                            <div class="trend-num">2</div>
+                            <div>
+                                <h4>Banks Report Strong Q1 Profits as Confidence Improves</h4>
+                                <p>Business headlines continue to shape wider governance discussion.</p>
+                            </div>
+                        </a>
+
+                        <a href="#" class="trending-item">
+                            <div class="trend-num">3</div>
+                            <div>
+                                <h4>US Elections: Market Impact Explained</h4>
+                                <p>Analysts continue linking politics and investor behavior globally.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <div class="sidebar-title">Political Watch</div>
+
+                    <div class="watch-list">
+                        <div class="watch-item">
+                            <div>
+                                <strong>Electoral Reform Bill</strong>
+                                <span>Committee Deliberation</span>
+                            </div>
+                            <div class="status">Ongoing</div>
+                        </div>
+
+                        <div class="watch-item">
+                            <div>
+                                <strong>Governance Review</strong>
+                                <span>Institutional Debate</span>
+                            </div>
+                            <div class="status">Active</div>
+                        </div>
+
+                        <div class="watch-item">
+                            <div>
+                                <strong>Citizen Engagement</strong>
+                                <span>Public Pressure</span>
+                            </div>
+                            <div class="status">Rising</div>
+                        </div>
+
+                        <div class="watch-item">
+                            <div>
+                                <strong>Election Readiness</strong>
+                                <span>Policy Focus</span>
+                            </div>
+                            <div class="status">Monitoring</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card newsletter">
+                    <h3>Stay Updated</h3>
+                    <p>Subscribe for political headlines, public affairs analysis, and weekly governance updates.</p>
+                    <form id="newsletterForm">
+                        <input type="email" id="emailInput" placeholder="Enter your email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div class="socials">
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="Twitter">x</a>
+                <a href="#" aria-label="YouTube">▶</a>
+                <a href="#" aria-label="Pinterest">p</a>
+                <a href="#" aria-label="Instagram">◎</a>
+            </div>
+            <p class="footer-note">© 2026 The Click Report - All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="floating-audio-panel" id="audioPanel">
+        <div class="floating-audio-head">
+            <h4>Political Audio Brief</h4>
+            <button class="floating-audio-close" id="audioClose">&times;</button>
+        </div>
+        <div class="floating-audio-body">
+            <p>Listen to the latest political headlines and governance summary.</p>
+            <audio controls>
+                <source src="" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const mobileDrawer = document.getElementById("mobileDrawer");
+        const drawerOverlay = document.getElementById("drawerOverlay");
+        const drawerClose = document.getElementById("drawerClose");
+
+        function openDrawer() {
+            mobileDrawer.classList.add("open");
+            drawerOverlay.classList.add("show");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeDrawer() {
+            mobileDrawer.classList.remove("open");
+            drawerOverlay.classList.remove("show");
+            document.body.style.overflow = "";
+        }
+
+        menuBtn.addEventListener("click", openDrawer);
+        drawerClose.addEventListener("click", closeDrawer);
+        drawerOverlay.addEventListener("click", closeDrawer);
+
+        const audioToggle = document.getElementById("audioToggle");
+        const audioPanel = document.getElementById("audioPanel");
+        const audioClose = document.getElementById("audioClose");
+
+        audioToggle.addEventListener("click", () => {
+            audioPanel.classList.toggle("show");
+        });
+
+        audioClose.addEventListener("click", () => {
+            audioPanel.classList.remove("show");
+        });
+
+        const newsletterForm = document.getElementById("newsletterForm");
+        const emailInput = document.getElementById("emailInput");
+
+        newsletterForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const email = emailInput.value.trim();
+
+            if (!email) {
+                alert("Please enter your email address.");
+                return;
+            }
+
+            alert("Subscription successful for: " + email);
+            emailInput.value = "";
+        });
+
+        const filterPills = document.querySelectorAll(".filter-pill");
+        filterPills.forEach((pill) => {
+            pill.addEventListener("click", () => {
+                filterPills.forEach((item) => item.classList.remove("active"));
+                pill.classList.add("active");
+            });
+        });
+    </script>
+</body>
+
+</html>

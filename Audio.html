@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audio Reports - The Click Report</title>
+    <meta name="description"
+        content="Listen to top headlines, political rundowns, business briefings, sports analysis, and editorial audio reports on The Click Report." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary: #0f3b7a;
+            --primary-dark: #0b2f62;
+            --accent: #c61f26;
+            --accent-dark: #a8171d;
+            --gold: #d9b04d;
+            --text: #1e2430;
+            --muted: #687385;
+            --bg: #eef1f5;
+            --white: #ffffff;
+            --border: #d8dee8;
+            --shadow: 0 10px 30px rgba(15, 59, 122, .08);
+            --radius: 18px;
+            --radius-sm: 12px;
+            --container: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: linear-gradient(180deg, #f6f8fb 0%, #eef2f7 100%);
+            color: var(--text);
+            line-height: 1.55;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        .container {
+            width: min(100% - 32px, var(--container));
+            margin-inline: auto;
+        }
+
+        .topbar {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: var(--white);
+            border-bottom: 4px solid #d7dde7;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            min-height: 82px;
+            padding: 10px 0;
+        }
+
+        .left-cluster,
+        .right-cluster {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex: 1;
+        }
+
+        .right-cluster {
+            justify-content: flex-end;
+        }
+
+        .brand-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-width: 260px;
+        }
+
+        .brand {
+            font-weight: 900;
+            font-size: 2rem;
+            letter-spacing: .4px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .brand .blue {
+            color: #f4f7ff;
+        }
+
+        .brand .red {
+            color: #ff4040;
+        }
+
+        .tagline {
+            margin-top: 4px;
+            font-size: .9rem;
+            color: #d7e4ff;
+            font-weight: 600;
+        }
+
+        .menu-btn,
+        .icon-btn,
+        .audio-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--white);
+            font-weight: 700;
+            font-size: .94rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .menu-btn:hover,
+        .icon-btn:hover,
+        .audio-btn:hover {
+            opacity: .85;
+            transform: translateY(-1px);
+        }
+
+        .hamburger {
+            width: 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            height: 3px;
+            width: 100%;
+            background: var(--white);
+            border-radius: 50px;
+        }
+
+        .quick-links {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .quick-links a {
+            font-size: .9rem;
+            font-weight: 700;
+            color: #e9f0ff;
+            padding: 8px 10px;
+            border-radius: 999px;
+            transition: .25s ease;
+        }
+
+        .quick-links a:hover,
+        .quick-links a.active {
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+        }
+
+        .icon-btn svg,
+        .audio-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .audio-btn {
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, .12);
+            border: 1px solid rgba(255, 255, 255, .15);
+            border-radius: 999px;
+        }
+
+        .mobile-drawer {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: min(320px, 88vw);
+            background: #102e5f;
+            color: #fff;
+            padding: 26px 20px;
+            transform: translateX(-100%);
+            transition: .35s ease;
+            z-index: 1200;
+            box-shadow: 20px 0 40px rgba(0, 0, 0, .18);
+        }
+
+        .mobile-drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 16, 32, .45);
+            opacity: 0;
+            pointer-events: none;
+            transition: .25s ease;
+            z-index: 1100;
+        }
+
+        .drawer-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .drawer-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .drawer-nav {
+            display: grid;
+            gap: 12px;
+        }
+
+        .drawer-nav a {
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .06);
+            font-weight: 700;
+        }
+
+        .ticker-wrap {
+            margin-top: 16px;
+        }
+
+        .ticker {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .ticker-label {
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            font-weight: 800;
+            padding: 14px 18px;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            font-size: .92rem;
+        }
+
+        .ticker-track {
+            overflow: hidden;
+            position: relative;
+            padding: 0 18px;
+            white-space: nowrap;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: tickerMove 18s linear infinite;
+            color: #23314d;
+            font-weight: 700;
+            font-size: .98rem;
+        }
+
+        @keyframes tickerMove {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .hero {
+            margin-top: 18px;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 18px;
+        }
+
+        .hero-main,
+        .hero-side {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 430px;
+        }
+
+        .hero-copy {
+            padding: 34px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            width: max-content;
+            background: #fff4f4;
+            color: var(--accent-dark);
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: .78rem;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .hero-copy h1 {
+            font-family: "Merriweather", serif;
+            font-size: 2.65rem;
+            line-height: 1.1;
+            color: #18345f;
+            margin-bottom: 16px;
+        }
+
+        .hero-copy p {
+            color: #516076;
+            font-size: 1.03rem;
+            margin-bottom: 22px;
+            max-width: 560px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 18px;
+            border-radius: 12px;
+            font-weight: 800;
+            transition: .25s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            box-shadow: 0 8px 18px rgba(198, 31, 38, .22);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: var(--accent);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background: #f5f8fd;
+        }
+
+        .hero-image {
+            position: relative;
+            min-height: 100%;
+            background:
+                linear-gradient(rgba(13, 37, 79, .10), rgba(13, 37, 79, .10)),
+                url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+        }
+
+        .hero-player-box {
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            bottom: 18px;
+            background: rgba(255, 255, 255, .94);
+            border: 1px solid rgba(255, 255, 255, .9);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-player-box strong {
+            display: block;
+            color: #19365f;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .hero-wave {
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
+            height: 42px;
+            margin-bottom: 8px;
+        }
+
+        .hero-wave span {
+            flex: 1;
+            border-radius: 999px;
+            background: linear-gradient(180deg, var(--accent-dark), var(--accent));
+            animation: wave 1.4s ease-in-out infinite;
+            transform-origin: bottom;
+        }
+
+        .hero-wave span:nth-child(1) {
+            height: 36%;
+            animation-delay: .1s;
+        }
+
+        .hero-wave span:nth-child(2) {
+            height: 60%;
+            animation-delay: .2s;
+        }
+
+        .hero-wave span:nth-child(3) {
+            height: 45%;
+            animation-delay: .3s;
+        }
+
+        .hero-wave span:nth-child(4) {
+            height: 72%;
+            animation-delay: .4s;
+        }
+
+        .hero-wave span:nth-child(5) {
+            height: 40%;
+            animation-delay: .5s;
+        }
+
+        .hero-wave span:nth-child(6) {
+            height: 78%;
+            animation-delay: .6s;
+        }
+
+        .hero-wave span:nth-child(7) {
+            height: 58%;
+            animation-delay: .7s;
+        }
+
+        .hero-wave span:nth-child(8) {
+            height: 66%;
+            animation-delay: .8s;
+        }
+
+        .hero-wave span:nth-child(9) {
+            height: 44%;
+            animation-delay: .9s;
+        }
+
+        .hero-wave span:nth-child(10) {
+            height: 74%;
+            animation-delay: 1s;
+        }
+
+        @keyframes wave {
+
+            0%,
+            100% {
+                transform: scaleY(1);
+            }
+
+            50% {
+                transform: scaleY(1.14);
+            }
+        }
+
+        .hero-player-box small {
+            color: #627087;
+            font-weight: 700;
+        }
+
+        .hero-side {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            background: linear-gradient(180deg, #fff 0%, #f8fafd 100%);
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            padding: 12px 14px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            font-size: .9rem;
+            letter-spacing: .4px;
+            font-weight: 900;
+        }
+
+        .topic-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .topic-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: #fff;
+            transition: .25s ease;
+            font-weight: 700;
+            color: #1d3152;
+        }
+
+        .topic-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .topic-item span {
+            color: var(--muted);
+            font-size: .9rem;
+            font-weight: 600;
+        }
+
+        .mini-player {
+            padding: 18px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--accent-dark), #e32830);
+            color: #fff;
+        }
+
+        .mini-player h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .mini-player p {
+            color: #d9e7ff;
+            font-size: .94rem;
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+
+        .player-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .play-btn {
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #fff;
+            color: var(--accent);
+            font-weight: 900;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .player-progress {
+            flex: 1;
+            height: 8px;
+            background: rgba(255, 255, 255, .2);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .player-progress span {
+            display: block;
+            height: 100%;
+            width: 44%;
+            background: #ff5a5f;
+            border-radius: 999px;
+        }
+
+        .main-layout {
+            margin-top: 22px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 340px;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .content-area {
+            display: grid;
+            gap: 18px;
+        }
+
+        .filter-bar {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .filter-pills {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: #284468;
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: .9rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .filter-pill.active,
+        .filter-pill:hover {
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .sort-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .sort-box label {
+            font-weight: 700;
+            color: #4e5d74;
+        }
+
+        .sort-box select {
+            height: 44px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0 14px;
+            background: #fff;
+            font-weight: 700;
+            color: #1f3354;
+            outline: none;
+        }
+
+        .featured-audio {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .featured-copy {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(180deg, #fff 0%, #f8fbff 100%);
+        }
+
+        .audio-label {
+            display: inline-block;
+            width: max-content;
+            background: #eef4ff;
+            color: var(--accent);
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: .76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 14px;
+        }
+
+        .featured-copy h2 {
+            font-family: "Merriweather", serif;
+            color: #18345f;
+            font-size: 2rem;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .featured-copy p {
+            color: #607086;
+            margin-bottom: 16px;
+            font-size: .98rem;
+            line-height: 1.65;
+        }
+
+        .audio-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: #738093;
+            font-size: .9rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .control-btn {
+            border: none;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: .92rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .ghost-btn {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: #1f3558;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: .92rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .featured-player {
+            padding: 28px;
+            background: linear-gradient(135deg, var(--accent-dark), #e32830);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-player h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .featured-player p {
+            color: #d8e6ff;
+            font-size: .95rem;
+            margin-bottom: 16px;
+        }
+
+        .custom-player {
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .custom-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .cover-art {
+            width: 64px;
+            height: 64px;
+            border-radius: 14px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: url('https://images.unsplash.com/photo-1519996529931-28324d5a630e?auto=format&fit=crop&w=600&q=80') center/cover no-repeat;
+        }
+
+        .custom-top strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 1rem;
+        }
+
+        .custom-top span {
+            color: #dce8ff;
+            font-size: .88rem;
+        }
+
+        .controls-line {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .round-btn {
+            width: 46px;
+            height: 46px;
+            border: none;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #fff;
+            color: var(--accent);
+            cursor: pointer;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .timeline {
+            flex: 1;
+            height: 8px;
+            background: rgba(255, 255, 255, .18);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .timeline span {
+            display: block;
+            height: 100%;
+            width: 32%;
+            background: #ff6064;
+            border-radius: 999px;
+        }
+
+        .times {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #dce8ff;
+            font-size: .84rem;
+            font-weight: 700;
+        }
+
+        .section-strip {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: .88rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            margin-bottom: 16px;
+        }
+
+        .series-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .series-card {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            background: linear-gradient(180deg, #fff 0%, #f8fbff 100%);
+            transition: .25s ease;
+        }
+
+        .series-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .series-card strong {
+            display: block;
+            color: #19365f;
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+
+        .series-card span {
+            color: #687385;
+            font-size: .9rem;
+            line-height: 1.55;
+        }
+
+        .audio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .audio-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: .3s ease;
+        }
+
+        .audio-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .audio-cover {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .audio-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .45s ease;
+        }
+
+        .audio-card:hover .audio-cover img {
+            transform: scale(1.05);
+        }
+
+        .audio-tag {
+            position: absolute;
+            left: 14px;
+            top: 14px;
+            background: rgba(15, 59, 122, .94);
+            color: #fff;
+            padding: 7px 10px;
+            border-radius: 999px;
+            font-size: .72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+
+        .audio-play-overlay {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(rgba(0, 0, 0, .08), rgba(0, 0, 0, .16));
+        }
+
+        .audio-play-overlay span {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .94);
+            color: var(--accent);
+            display: grid;
+            place-items: center;
+            font-size: 1.4rem;
+            font-weight: 900;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+        }
+
+        .audio-body {
+            padding: 20px;
+        }
+
+        .audio-body h3 {
+            color: #1e3153;
+            font-size: 1.16rem;
+            line-height: 1.35;
+            margin-bottom: 10px;
+        }
+
+        .audio-body p {
+            color: #697488;
+            font-size: .95rem;
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+
+        .audio-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .duration {
+            color: #7a8596;
+            font-size: .88rem;
+            font-weight: 700;
+        }
+
+        .listen-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            font-weight: 800;
+            font-size: .92rem;
+        }
+
+        .sidebar {
+            display: grid;
+            gap: 18px;
+            position: sticky;
+            top: 110px;
+        }
+
+        .sidebar-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: .88rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            margin-bottom: 16px;
+        }
+
+        .trending-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .trending-item {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition: .25s ease;
+        }
+
+        .trending-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .trend-num {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            color: var(--accent);
+            background: #fff4f4;
+            border: 1px solid #ffd9dc;
+        }
+
+        .trending-item h4 {
+            color: #1d3152;
+            font-size: .98rem;
+            line-height: 1.35;
+            margin-bottom: 4px;
+        }
+
+        .trending-item p {
+            color: #6d7789;
+            font-size: .88rem;
+            line-height: 1.5;
+        }
+
+        .playlist-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .playlist-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #edf1f6;
+        }
+
+        .playlist-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .playlist-item strong {
+            display: block;
+            color: #1f3558;
+            margin-bottom: 2px;
+        }
+
+        .playlist-item span {
+            color: #7a8597;
+            font-size: .88rem;
+        }
+
+        .pill {
+            color: #0f3b7a;
+            font-weight: 800;
+            background: #eef4ff;
+            padding: 7px 10px;
+            border-radius: 999px;
+            font-size: .8rem;
+            white-space: nowrap;
+        }
+
+        .newsletter {
+            background: linear-gradient(135deg, var(--accent-dark), #e32830);
+            color: #fff;
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .newsletter h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .newsletter p {
+            color: #d8e6ff;
+            font-size: .94rem;
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+
+        .newsletter input {
+            width: 100%;
+            height: 48px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            padding: 0 14px;
+            margin-bottom: 10px;
+        }
+
+        .newsletter button {
+            width: 100%;
+            height: 48px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: 28px;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            padding: 30px 0 40px;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            text-align: center;
+        }
+
+        .socials {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .socials a {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(180deg, #ffffff, #edf3fb);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            color: var(--accent);
+            font-weight: 900;
+            transition: .25s ease;
+        }
+
+        .socials a:hover {
+            transform: translateY(-3px);
+            color: var(--accent);
+        }
+
+        .footer-note {
+            color: #6d788b;
+            font-weight: 600;
+            font-size: .95rem;
+        }
+
+        .floating-audio-panel {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 1001;
+            width: min(380px, calc(100vw - 28px));
+            background: #fff;
+            border: 1px solid var(--border);
+            box-shadow: 0 18px 50px rgba(15, 59, 122, .18);
+            border-radius: 18px;
+            overflow: hidden;
+            transform: translateY(130%);
+            transition: .35s ease;
+        }
+
+        .floating-audio-panel.show {
+            transform: translateY(0);
+        }
+
+        .floating-audio-head {
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .floating-audio-head h4 {
+            font-size: 1rem;
+        }
+
+        .floating-audio-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .floating-audio-body {
+            padding: 16px;
+        }
+
+        .floating-audio-body p {
+            color: #5e6a80;
+            margin-bottom: 12px;
+            font-size: .94rem;
+            line-height: 1.6;
+        }
+
+        .floating-mini-player {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px;
+            background: #f9fbff;
+        }
+
+        .floating-mini-player .controls-line {
+            margin: 10px 0 8px;
+        }
+
+        @media (max-width: 1100px) {
+
+            .hero,
+            .main-layout,
+            .featured-audio,
+            .series-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-main {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                min-height: 320px;
+            }
+
+            .audio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .topbar-inner {
+                flex-wrap: wrap;
+            }
+
+            .left-cluster,
+            .right-cluster {
+                flex: unset;
+            }
+
+            .brand-wrap {
+                order: -1;
+                width: 100%;
+            }
+
+            .quick-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .ticker {
+                grid-template-columns: 1fr;
+            }
+
+            .ticker-label {
+                text-align: center;
+            }
+
+            .hero-copy h1 {
+                font-size: 2rem;
+            }
+
+            .featured-copy h2 {
+                font-size: 1.55rem;
+            }
+
+            .filter-bar {
+                align-items: flex-start;
+            }
+
+            .right-cluster .icon-btn span {
+                display: none;
+            }
+
+            .audio-btn span {
+                display: none;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .hero-copy {
+                padding: 24px 18px;
+            }
+
+            .hero-copy h1 {
+                font-size: 1.72rem;
+            }
+
+            .brand {
+                font-size: 1.55rem;
+            }
+
+            .tagline {
+                font-size: .78rem;
+            }
+
+            .featured-copy,
+            .featured-player {
+                padding: 22px 18px;
+            }
+
+            .audio-cover {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <aside class="mobile-drawer" id="mobileDrawer">
+        <div class="drawer-head">
+            <strong>Menu</strong>
+            <button class="drawer-close" id="drawerClose">&times;</button>
+        </div>
+        <nav class="drawer-nav">
+<a href="index.html">Home</a>
+            <a href="politics.html">Politics</a>
+            <a href="category.html">Business</a>
+            <a href="tech.html">Technology</a>
+            <a href="#">Sports</a>
+            <a href="audio.html">Audio Reports</a>
+            <a href="video.html">Videos</a>
+            <a href="#">Contact</a>
+        </nav>
+    </aside>
+
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="left-cluster">
+                <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span>MENU</span>
+                </button>
+
+                <nav class="quick-links">
+                    <a href="index.html">Home</a>
+                    <a href="politics.html">Politics</a>
+                    <a href="category.html">Business</a>
+                    <a href="tech.html">Tech</a>
+                    <a href="#">Sports</a>
+                </nav>
+            </div>
+
+            <div class="brand-wrap">
+                <div class="brand">
+                    <span class="blue">THE CLICK</span> <span class="red">REPORT</span>
+                </div>
+                <div class="tagline">Your 360° View of the News</div>
+            </div>
+
+            <div class="right-cluster">
+                <button class="audio-btn" id="audioToggle">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02zm0-7v2.06c2.89.86 5 3.54 5 6.94s-2.11 6.08-5 6.94V23c4.01-.91 7-4.49 7-9s-2.99-8.09-7-9z" />
+                    </svg>
+                    <span>Audio</span>
+                </button>
+
+                <button class="icon-btn" aria-label="Search">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16a6.471 6.471 0 004.23-1.57l.27.28v.79L20 21.5 21.5 20 15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                    </svg>
+                    <span>Search</span>
+                </button>
+
+                <button class="icon-btn" aria-label="Log in">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z" />
+                    </svg>
+                    <span>Log In</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="ticker-wrap container">
+            <div class="ticker">
+                <div class="ticker-label">Now Playing</div>
+                <div class="ticker-track">
+                    <div class="ticker-content">
+                        Daily Audio Brief: Nigeria’s economy shows signs of recovery as inflation slows
+                        &nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp;
+                        Political Rundown: Senate debates electoral reform bill &nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp;
+                        Business Brief: Banks report strong Q1 profits &nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp;
+                        Editor’s Voice: Social Media and the Battle for Truth
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container hero">
+            <article class="hero-main">
+                <div class="hero-copy">
+                    <span class="eyebrow">Audio Hub</span>
+                    <h1>Listen to The Click Report Anywhere</h1>
+                    <p>
+                        Stream clean audio summaries, political briefings, business analysis, editorial features, and
+                        short-form headline rundowns built directly from the same stories appearing across the site.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" id="heroPlayBtn">Play Daily Brief</button>
+                        <a href="#audioLibrary" class="btn btn-outline">Browse Episodes</a>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <div class="hero-player-box">
+                        <strong>Featured audio ready</strong>
+                        <div class="hero-wave">
+                            <span></span><span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <small>Headline summaries, narrated reports, and premium editorial audio.</small>
+                    </div>
+                </div>
+            </article>
+
+            <aside class="hero-side">
+                <div class="panel-title">Popular Audio Tracks</div>
+
+                <div class="topic-list">
+                    <a href="#" class="topic-item">
+                        <strong>Daily News Brief</strong>
+                        <span>05:42</span>
+                    </a>
+                    <a href="#" class="topic-item">
+                        <strong>Political Rundown</strong>
+                        <span>09:15</span>
+                    </a>
+                    <a href="#" class="topic-item">
+                        <strong>Business Brief</strong>
+                        <span>07:28</span>
+                    </a>
+                    <a href="#" class="topic-item">
+                        <strong>Sports Analysis</strong>
+                        <span>06:11</span>
+                    </a>
+                    <a href="#" class="topic-item">
+                        <strong>Editor’s Voice</strong>
+                        <span>11:03</span>
+                    </a>
+                </div>
+
+                <div class="mini-player">
+                    <h3>Quick Listen</h3>
+                    <p>Open the floating player and keep listening while you browse the page.</p>
+                    <div class="player-row">
+                        <button class="play-btn" id="miniPlayBtn">▶</button>
+                        <div class="player-progress"><span></span></div>
+                        <small>05:42</small>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="container main-layout" id="audioLibrary">
+            <div class="content-area">
+
+                <div class="filter-bar">
+                    <div class="filter-pills">
+                        <button class="filter-pill active">All</button>
+                        <button class="filter-pill">Daily Brief</button>
+                        <button class="filter-pill">Politics</button>
+                        <button class="filter-pill">Business</button>
+                        <button class="filter-pill">Sports</button>
+                        <button class="filter-pill">Editorial</button>
+                    </div>
+
+                    <div class="sort-box">
+                        <label for="sortAudio">Sort by:</label>
+                        <select id="sortAudio">
+                            <option>Latest</option>
+                            <option>Most Played</option>
+                            <option>Trending</option>
+                            <option>Editor’s Pick</option>
+                        </select>
+                    </div>
+                </div>
+
+                <section class="featured-audio">
+                    <div class="featured-copy">
+                        <span class="audio-label">Featured Episode</span>
+                        <h2>Daily Audio Brief: Nigeria’s Economy Shows Signs of Recovery as Inflation Slows</h2>
+                        <p>
+                            A narrated version of the lead story from the homepage and full article page. This episode
+                            covers slowing inflation, returning business confidence, stronger banking activity, and the
+                            mood shift toward cautious recovery.
+                        </p>
+                        <div class="audio-meta">
+                            <span>Business</span>
+                            <span>Editorial Desk</span>
+                            <span>05:42</span>
+                            <span>Today</span>
+                        </div>
+                        <div class="audio-controls">
+                            <button class="control-btn" id="featuredListenBtn">Play Episode</button>
+                            <button class="ghost-btn">Save to Playlist</button>
+                            <button class="ghost-btn">Share</button>
+                        </div>
+                        <p style="margin:0; color:#6b778d; font-size:.92rem;">
+                            This episode corresponds directly with the lead story on the homepage and the full economic
+                            story on <strong>post.html</strong>.
+                        </p>
+                    </div>
+
+                    <div class="featured-player">
+                        <h3>Now Ready to Play</h3>
+                        <p>Connect your MP3 source later. The layout is already prepared for your audio publishing
+                            workflow.</p>
+
+                        <div class="custom-player">
+                            <div class="custom-top">
+                                <div class="cover-art"></div>
+                                <div>
+                                    <strong>Daily Audio Brief</strong>
+                                    <span>Business • Editorial Desk</span>
+                                </div>
+                            </div>
+
+                            <div class="controls-line">
+                                <button class="round-btn" id="featuredRoundPlay">▶</button>
+                                <div class="timeline"><span></span></div>
+                            </div>
+
+                            <div class="times">
+                                <span>00:00</span>
+                                <span>05:42</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section-strip">
+                    <div class="section-title">Audio Series</div>
+                    <div class="series-grid">
+                        <div class="series-card">
+                            <strong>Morning Brief</strong>
+                            <span>Fast daily headlines and top updates in under 6 minutes.</span>
+                        </div>
+                        <div class="series-card">
+                            <strong>Political Rundown</strong>
+                            <span>Senate, elections, policy, governance, and public affairs.</span>
+                        </div>
+                        <div class="series-card">
+                            <strong>Market Pulse</strong>
+                            <span>Business, economy, banks, startups, and investor sentiment.</span>
+                        </div>
+                        <div class="series-card">
+                            <strong>Editor’s Voice</strong>
+                            <span>Longer narrative commentary and opinion-driven audio features.</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="audio-grid">
+                    <article class="audio-card">
+                        <div class="audio-cover">
+                            <img src="https://images.unsplash.com/photo-1519996529931-28324d5a630e?auto=format&fit=crop&w=1200&q=80"
+                                alt="Daily brief cover" />
+                            <span class="audio-tag">Daily Brief</span>
+                            <div class="audio-play-overlay"><span>▶</span></div>
+                        </div>
+                        <div class="audio-body">
+                            <h3>Nigeria’s Economy Shows Signs of Recovery as Inflation Slows</h3>
+                            <p>This narrated brief mirrors the homepage lead story and summarizes the key business and
+                                household implications.</p>
+                            <div class="audio-footer">
+                                <span class="duration">05:42 • Today</span>
+                                <a href="#" class="listen-link">Listen Now →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="audio-card">
+                        <div class="audio-cover">
+                            <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80"
+                                alt="Politics audio cover" />
+                            <span class="audio-tag">Politics</span>
+                            <div class="audio-play-overlay"><span>▶</span></div>
+                        </div>
+                        <div class="audio-body">
+                            <h3>Political Rundown: Senate Debates Electoral Reform Bill</h3>
+                            <p>A concise audio summary of the politics page lead story, public pressure, and governance
+                                implications.</p>
+                            <div class="audio-footer">
+                                <span class="duration">09:15 • Today</span>
+                                <a href="#" class="listen-link">Listen Now →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="audio-card">
+                        <div class="audio-cover">
+                            <img src="https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1200&q=80"
+                                alt="Business brief cover" />
+                            <span class="audio-tag">Business</span>
+                            <div class="audio-play-overlay"><span>▶</span></div>
+                        </div>
+                        <div class="audio-body">
+                            <h3>Business Brief: Banks Report Strong Q1 Profits</h3>
+                            <p>A short analysis of stronger banking performance and what it suggests about lending
+                                activity and confidence.</p>
+                            <div class="audio-footer">
+                                <span class="duration">07:28 • Today</span>
+                                <a href="#" class="listen-link">Listen Now →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="audio-card">
+                        <div class="audio-cover">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80"
+                                alt="Tech audio cover" />
+                            <span class="audio-tag">Technology</span>
+                            <div class="audio-play-overlay"><span>▶</span></div>
+                        </div>
+                        <div class="audio-body">
+                            <h3>Tech Audio: AI Startups Attract Major Funding</h3>
+                            <p>An audio update on innovation capital, startup momentum, and the growing race to scale AI
+                                products.</p>
+                            <div class="audio-footer">
+                                <span class="duration">06:37 • Today</span>
+                                <a href="#" class="listen-link">Listen Now →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="audio-card">
+                        <div class="audio-cover">
+                            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1200&q=80"
+                                alt="Sports audio cover" />
+                            <span class="audio-tag">Sports</span>
+                            <div class="audio-play-overlay"><span>▶</span></div>
+                        </div>
+                        <div class="audio-body">
+                            <h3>Sports Analysis: Arsenal Extend Lead at the Top</h3>
+                            <p>A matchweek audio summary aligned with the trending sports headline from the homepage.
+                            </p>
+                            <div class="audio-footer">
+                                <span class="duration">06:11 • Today</span>
+                                <a href="#" class="listen-link">Listen Now →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="audio-card">
+                        <div class="audio-cover">
+                            <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80"
+                                alt="Editorial audio cover" />
+                            <span class="audio-tag">Editorial</span>
+                            <div class="audio-play-overlay"><span>▶</span></div>
+                        </div>
+                        <div class="audio-body">
+                            <h3>Editor’s Voice: Social Media and the Battle for Truth</h3>
+                            <p>A longer-form narrated analysis that corresponds to the featured opinion section from the
+                                homepage.</p>
+                            <div class="audio-footer">
+                                <span class="duration">11:03 • Today</span>
+                                <a href="#" class="listen-link">Listen Now →</a>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+            </div>
+
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <div class="sidebar-title">Trending Audio</div>
+
+                    <div class="trending-list">
+                        <a href="#" class="trending-item">
+                            <div class="trend-num">1</div>
+                            <div>
+                                <h4>Daily Brief: Nigeria’s Economy Shows Signs of Recovery</h4>
+                                <p>The audio version of the homepage lead story is currently the top listen.</p>
+                            </div>
+                        </a>
+
+                        <a href="#" class="trending-item">
+                            <div class="trend-num">2</div>
+                            <div>
+                                <h4>Political Rundown: Electoral Reform Bill Debate</h4>
+                                <p>Listeners are tuning into policy and governance developments.</p>
+                            </div>
+                        </a>
+
+                        <a href="#" class="trending-item">
+                            <div class="trend-num">3</div>
+                            <div>
+                                <h4>Editor’s Voice: Social Media and the Battle for Truth</h4>
+                                <p>A deeper commentary piece linked to the featured analysis section.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <div class="sidebar-title">Playlists</div>
+
+                    <div class="playlist-list">
+                        <div class="playlist-item">
+                            <div>
+                                <strong>Morning Headlines</strong>
+                                <span>5 episodes</span>
+                            </div>
+                            <div class="pill">Quick</div>
+                        </div>
+
+                        <div class="playlist-item">
+                            <div>
+                                <strong>Politics Weekly</strong>
+                                <span>8 episodes</span>
+                            </div>
+                            <div class="pill">Policy</div>
+                        </div>
+
+                        <div class="playlist-item">
+                            <div>
+                                <strong>Market & Economy</strong>
+                                <span>6 episodes</span>
+                            </div>
+                            <div class="pill">Business</div>
+                        </div>
+
+                        <div class="playlist-item">
+                            <div>
+                                <strong>Editor’s Desk</strong>
+                                <span>4 episodes</span>
+                            </div>
+                            <div class="pill">Opinion</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card newsletter">
+                    <h3>Get Audio Alerts</h3>
+                    <p>Subscribe for new episode drops, daily briefs, and curated editorial audio updates.</p>
+                    <form id="newsletterForm">
+                        <input type="email" id="emailInput" placeholder="Enter your email" required />
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div class="socials">
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="Twitter">x</a>
+                <a href="#" aria-label="YouTube">▶</a>
+                <a href="#" aria-label="Pinterest">p</a>
+                <a href="#" aria-label="Instagram">◎</a>
+            </div>
+            <p class="footer-note">© 2026 The Click Report - All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="floating-audio-panel" id="audioPanel">
+        <div class="floating-audio-head">
+            <h4>Quick Audio Player</h4>
+            <button class="floating-audio-close" id="audioClose">&times;</button>
+        </div>
+        <div class="floating-audio-body">
+            <p>Play your latest featured audio report here while browsing the rest of the page.</p>
+
+            <div class="floating-mini-player">
+                <strong style="display:block; color:#19365f;">Daily Audio Brief</strong>
+                <span style="color:#6d788b; font-size:.9rem;">Nigeria’s Economy Shows Signs of Recovery</span>
+
+                <div class="controls-line">
+                    <button class="round-btn">▶</button>
+                    <div class="timeline"><span></span></div>
+                </div>
+
+                <div class="times" style="color:#6b778d;">
+                    <span>00:00</span>
+                    <span>05:42</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const mobileDrawer = document.getElementById("mobileDrawer");
+        const drawerOverlay = document.getElementById("drawerOverlay");
+        const drawerClose = document.getElementById("drawerClose");
+
+        function openDrawer() {
+            mobileDrawer.classList.add("open");
+            drawerOverlay.classList.add("show");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeDrawer() {
+            mobileDrawer.classList.remove("open");
+            drawerOverlay.classList.remove("show");
+            document.body.style.overflow = "";
+        }
+
+        menuBtn.addEventListener("click", openDrawer);
+        drawerClose.addEventListener("click", closeDrawer);
+        drawerOverlay.addEventListener("click", closeDrawer);
+
+        const audioToggle = document.getElementById("audioToggle");
+        const audioPanel = document.getElementById("audioPanel");
+        const audioClose = document.getElementById("audioClose");
+        const heroPlayBtn = document.getElementById("heroPlayBtn");
+        const miniPlayBtn = document.getElementById("miniPlayBtn");
+        const featuredListenBtn = document.getElementById("featuredListenBtn");
+        const featuredRoundPlay = document.getElementById("featuredRoundPlay");
+
+        function openAudioPanel() {
+            audioPanel.classList.add("show");
+        }
+
+        function toggleAudioPanel() {
+            audioPanel.classList.toggle("show");
+        }
+
+        audioToggle.addEventListener("click", toggleAudioPanel);
+        heroPlayBtn.addEventListener("click", openAudioPanel);
+        miniPlayBtn.addEventListener("click", openAudioPanel);
+        featuredListenBtn.addEventListener("click", openAudioPanel);
+        featuredRoundPlay.addEventListener("click", openAudioPanel);
+
+        audioClose.addEventListener("click", () => {
+            audioPanel.classList.remove("show");
+        });
+
+        const newsletterForm = document.getElementById("newsletterForm");
+        const emailInput = document.getElementById("emailInput");
+
+        newsletterForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const email = emailInput.value.trim();
+
+            if (!email) {
+                alert("Please enter your email address.");
+                return;
+            }
+
+            alert("Subscription successful for: " + email);
+            emailInput.value = "";
+        });
+
+        const filterPills = document.querySelectorAll(".filter-pill");
+        filterPills.forEach((pill) => {
+            pill.addEventListener("click", () => {
+                filterPills.forEach((item) => item.classList.remove("active"));
+                pill.classList.add("active");
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Technology - The Click Report</title>
+    <meta name="description"
+        content="Read the latest technology news, AI updates, startup funding stories, digital infrastructure reports, innovation analysis, and platform trends on The Click Report." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary: #0f3b7a;
+            --primary-dark: #0b2f62;
+            --accent: #c61f26;
+            --accent-dark: #a8171d;
+            --gold: #d7b14a;
+            --text: #1e2430;
+            --muted: #687385;
+            --bg: #eef1f5;
+            --white: #ffffff;
+            --border: #d8dee8;
+            --shadow: 0 10px 30px rgba(15, 59, 122, .08);
+            --radius: 18px;
+            --radius-sm: 12px;
+            --container: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: linear-gradient(180deg, #f6f8fb 0%, #eef2f7 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        .container {
+            width: min(100% - 32px, var(--container));
+            margin-inline: auto;
+        }
+
+        .topbar {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: var(--white);
+            border-bottom: 4px solid #d7dde7;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            min-height: 82px;
+            padding: 10px 0;
+        }
+
+        .left-cluster,
+        .right-cluster {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex: 1;
+        }
+
+        .right-cluster {
+            justify-content: flex-end;
+        }
+
+        .brand-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-width: 260px;
+        }
+
+        .brand {
+            font-weight: 900;
+            font-size: 2rem;
+            letter-spacing: .4px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .brand .blue {
+            color: #f4f7ff;
+        }
+
+        .brand .red {
+            color: #ff4040;
+        }
+
+        .tagline {
+            margin-top: 4px;
+            font-size: .9rem;
+            color: #d7e4ff;
+            font-weight: 600;
+        }
+
+        .menu-btn,
+        .icon-btn,
+        .tech-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--white);
+            font-weight: 700;
+            font-size: .94rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .menu-btn:hover,
+        .icon-btn:hover,
+        .tech-btn:hover {
+            opacity: .82;
+            transform: translateY(-1px);
+        }
+
+        .hamburger {
+            width: 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            height: 3px;
+            width: 100%;
+            background: var(--white);
+            border-radius: 50px;
+        }
+
+        .quick-links {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .quick-links a {
+            font-size: .9rem;
+            font-weight: 700;
+            color: #e9f0ff;
+            padding: 8px 10px;
+            border-radius: 999px;
+            transition: .25s ease;
+        }
+
+        .quick-links a:hover,
+        .quick-links a.active {
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+        }
+
+        .icon-btn svg,
+        .tech-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .tech-btn {
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, .12);
+            border: 1px solid rgba(255, 255, 255, .15);
+            border-radius: 999px;
+        }
+
+        .mobile-drawer {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: min(320px, 88vw);
+            background: #102e5f;
+            color: #fff;
+            padding: 26px 20px;
+            transform: translateX(-100%);
+            transition: .35s ease;
+            z-index: 1200;
+            box-shadow: 20px 0 40px rgba(0, 0, 0, .18);
+        }
+
+        .mobile-drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 16, 32, .45);
+            opacity: 0;
+            pointer-events: none;
+            transition: .25s ease;
+            z-index: 1100;
+        }
+
+        .drawer-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .drawer-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .drawer-nav {
+            display: grid;
+            gap: 12px;
+        }
+
+        .drawer-nav a {
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .06);
+            font-weight: 700;
+        }
+
+        .ticker-wrap {
+            margin-top: 16px;
+        }
+
+        .ticker {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .ticker-label {
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            font-weight: 800;
+            padding: 14px 18px;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            font-size: .92rem;
+        }
+
+        .ticker-track {
+            overflow: hidden;
+            position: relative;
+            padding: 0 18px;
+            white-space: nowrap;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: tickerMove 18s linear infinite;
+            color: #23314d;
+            font-weight: 700;
+            font-size: .98rem;
+        }
+
+        @keyframes tickerMove {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .page-hero {
+            margin-top: 18px;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 18px;
+        }
+
+        .page-hero-main,
+        .page-hero-side {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .page-hero-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 410px;
+        }
+
+        .page-hero-copy {
+            padding: 34px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(180deg, #fdfefe 0%, #f6f8fc 100%);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            width: max-content;
+            background: #fff4f4;
+            color: var(--accent-dark);
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: .78rem;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .page-hero-copy h1 {
+            font-family: "Merriweather", serif;
+            font-size: 2.5rem;
+            line-height: 1.1;
+            color: #18345f;
+            margin-bottom: 16px;
+        }
+
+        .page-hero-copy p {
+            color: #516076;
+            font-size: 1.03rem;
+            margin-bottom: 22px;
+            max-width: 560px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 18px;
+            border-radius: 12px;
+            font-weight: 800;
+            transition: .25s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            box-shadow: 0 8px 18px rgba(198, 31, 38, .22);
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: var(--accent);
+            border: 1px solid var(--border);
+        }
+
+        .page-hero-image {
+            min-height: 100%;
+            background:
+                linear-gradient(rgba(13, 37, 79, .08), rgba(13, 37, 79, .08)),
+                url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+            position: relative;
+        }
+
+        .hero-insight {
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            bottom: 18px;
+            background: rgba(255, 255, 255, .94);
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-insight strong {
+            display: block;
+            color: #17355f;
+            margin-bottom: 6px;
+        }
+
+        .hero-insight span {
+            color: #617084;
+            font-size: .92rem;
+            line-height: 1.5;
+        }
+
+        .page-hero-side {
+            padding: 22px;
+            background: linear-gradient(180deg, #fff 0%, #f8fafd 100%);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--white);
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            padding: 12px 14px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            font-size: .9rem;
+            letter-spacing: .4px;
+            font-weight: 900;
+        }
+
+        .topic-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .topic-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: #fff;
+            transition: .25s ease;
+            font-weight: 700;
+            color: #1d3152;
+        }
+
+        .topic-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .topic-item span {
+            color: var(--muted);
+            font-size: .9rem;
+            font-weight: 600;
+        }
+
+        .main-layout {
+            margin-top: 22px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 340px;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .content-area {
+            display: grid;
+            gap: 18px;
+        }
+
+        .filter-bar {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .filter-pills {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: #284468;
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: .9rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .filter-pill.active,
+        .filter-pill:hover {
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .sort-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .sort-box label {
+            font-weight: 700;
+            color: #4e5d74;
+        }
+
+        .sort-box select {
+            height: 44px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0 14px;
+            background: #fff;
+            font-weight: 700;
+            color: #1f3354;
+            outline: none;
+        }
+
+        .featured-row {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 18px;
+        }
+
+        .featured-story,
+        .mini-feature {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .featured-story .thumb {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-story .thumb img,
+        .mini-feature .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tag {
+            position: absolute;
+            left: 14px;
+            top: 14px;
+            background: rgba(198, 31, 38, .92);
+            color: #fff;
+            padding: 7px 10px;
+            border-radius: 999px;
+            font-size: .72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+
+        .featured-story .body {
+            padding: 22px;
+        }
+
+        .featured-story h2 {
+            font-family: "Merriweather", serif;
+            color: #18345f;
+            font-size: 1.9rem;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .featured-story p {
+            color: #637086;
+            margin-bottom: 14px;
+        }
+
+        .meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            color: #778295;
+            font-size: .86rem;
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        .mini-feature {
+            display: grid;
+            grid-template-rows: 220px auto;
+        }
+
+        .mini-feature .body {
+            padding: 20px;
+        }
+
+        .mini-feature h3 {
+            color: #1f3558;
+            font-size: 1.18rem;
+            margin-bottom: 10px;
+            line-height: 1.35;
+        }
+
+        .mini-feature p {
+            color: #67748a;
+            font-size: .95rem;
+            margin-bottom: 12px;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .article-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: .3s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .article-thumb {
+            height: 230px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .45s ease;
+        }
+
+        .article-card:hover .article-thumb img {
+            transform: scale(1.05);
+        }
+
+        .article-body {
+            padding: 20px;
+        }
+
+        .article-body h3 {
+            color: #1e3153;
+            font-size: 1.18rem;
+            line-height: 1.35;
+            margin-bottom: 10px;
+        }
+
+        .article-body p {
+            color: #697488;
+            font-size: .95rem;
+            margin-bottom: 14px;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            font-weight: 800;
+            font-size: .92rem;
+        }
+
+        .story-block {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 26px 24px;
+            box-shadow: var(--shadow);
+            scroll-margin-top: 110px;
+        }
+
+        .story-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: .88rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            margin-bottom: 16px;
+        }
+
+        .story-block h2 {
+            font-family: "Merriweather", serif;
+            color: #18345f;
+            font-size: 1.9rem;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .story-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: #728094;
+            font-size: .9rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .story-block p {
+            color: #334158;
+            margin-bottom: 18px;
+            font-size: 1rem;
+            line-height: 1.85;
+        }
+
+        .story-block h3 {
+            color: #1b365f;
+            font-size: 1.2rem;
+            margin: 28px 0 12px;
+        }
+
+        .story-block blockquote {
+            margin: 24px 0;
+            padding: 18px;
+            border-left: 4px solid var(--accent);
+            background: #fff8f8;
+            border-radius: 12px;
+            color: #21314d;
+            font-weight: 700;
+        }
+
+        .sidebar {
+            display: grid;
+            gap: 18px;
+            position: sticky;
+            top: 110px;
+        }
+
+        .sidebar-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: .88rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            margin-bottom: 16px;
+        }
+
+        .trending-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .trending-item {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition: .25s ease;
+        }
+
+        .trending-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .trend-num {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            color: var(--accent);
+            background: #fff4f4;
+            border: 1px solid #ffd9dc;
+        }
+
+        .trending-item h4 {
+            color: #1d3152;
+            font-size: .98rem;
+            line-height: 1.35;
+            margin-bottom: 4px;
+        }
+
+        .trending-item p {
+            color: #6d7789;
+            font-size: .88rem;
+        }
+
+        .watch-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .watch-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #edf1f6;
+        }
+
+        .watch-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .watch-item strong {
+            color: #1f3558;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .watch-item span {
+            color: #7a8597;
+            font-size: .88rem;
+        }
+
+        .status {
+            color: var(--accent-dark);
+            font-weight: 800;
+            background: #fff4f4;
+            padding: 7px 10px;
+            border-radius: 999px;
+            font-size: .82rem;
+            white-space: nowrap;
+        }
+
+        .newsletter {
+            background: linear-gradient(135deg, var(--accent-dark), #e32830);
+            color: #fff;
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .newsletter h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .newsletter p {
+            color: #d8e6ff;
+            font-size: .94rem;
+            margin-bottom: 14px;
+        }
+
+        .newsletter input {
+            width: 100%;
+            height: 48px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            padding: 0 14px;
+            margin-bottom: 10px;
+        }
+
+        .newsletter button {
+            width: 100%;
+            height: 48px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: 28px;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            padding: 30px 0 40px;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            text-align: center;
+        }
+
+        .socials {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .socials a {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(180deg, #ffffff, #edf3fb);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            color: var(--accent);
+            font-weight: 900;
+            transition: .25s ease;
+        }
+
+        .socials a:hover {
+            transform: translateY(-3px);
+            color: var(--accent);
+        }
+
+        .footer-note {
+            color: #6d788b;
+            font-weight: 600;
+            font-size: .95rem;
+        }
+
+        @media (max-width: 1100px) {
+
+            .page-hero,
+            .main-layout,
+            .featured-row {
+                grid-template-columns: 1fr;
+            }
+
+            .page-hero-main {
+                grid-template-columns: 1fr;
+            }
+
+            .page-hero-image {
+                min-height: 320px;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .topbar-inner {
+                flex-wrap: wrap;
+            }
+
+            .left-cluster,
+            .right-cluster {
+                flex: unset;
+            }
+
+            .brand-wrap {
+                order: -1;
+                width: 100%;
+            }
+
+            .quick-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .ticker {
+                grid-template-columns: 1fr;
+            }
+
+            .ticker-label {
+                text-align: center;
+            }
+
+            .page-hero-copy h1 {
+                font-size: 2rem;
+            }
+
+            .featured-story h2,
+            .story-block h2 {
+                font-size: 1.5rem;
+            }
+
+            .filter-bar {
+                align-items: flex-start;
+            }
+
+            .right-cluster .icon-btn span {
+                display: none;
+            }
+
+            .tech-btn span {
+                display: none;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .page-hero-copy {
+                padding: 24px 18px;
+            }
+
+            .page-hero-copy h1 {
+                font-size: 1.72rem;
+            }
+
+            .brand {
+                font-size: 1.55rem;
+            }
+
+            .tagline {
+                font-size: .78rem;
+            }
+
+            .featured-story .thumb {
+                height: 220px;
+            }
+
+            .article-thumb {
+                height: 200px;
+            }
+
+            .story-block {
+                padding: 22px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <aside class="mobile-drawer" id="mobileDrawer">
+        <div class="drawer-head">
+            <strong>Menu</strong>
+            <button class="drawer-close" id="drawerClose">&times;</button>
+        </div>
+        <nav class="drawer-nav">
+<a href="index.html">Home</a>
+            <a href="politics.html">Politics</a>
+            <a href="category.html">Business</a>
+            <a href="tech.html">Technology</a>
+            <a href="#">Sports</a>
+            <a href="audio.html">Audio Reports</a>
+            <a href="video.html">Videos</a>
+            <a href="#">Contact</a>
+        </nav>
+    </aside>
+
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="left-cluster">
+                <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span>MENU</span>
+                </button>
+
+                <nav class="quick-links">
+                    <a href="index.html">Home</a>
+                    <a href="politics.html">Politics</a>
+                    <a href="category.html">Business</a>
+                    <a href="tech.html" class="active">Tech</a>
+                    <a href="#">Sports</a>
+                </nav>
+            </div>
+
+            <div class="brand-wrap">
+                <div class="brand">
+                    <span class="blue">THE CLICK</span> <span class="red">REPORT</span>
+                </div>
+                <div class="tagline">Your 360° View of the News</div>
+            </div>
+
+            <div class="right-cluster">
+                <button class="tech-btn" aria-label="Technology">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M9 21h6v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z" />
+                    </svg>
+                    <span>Tech</span>
+                </button>
+
+                <button class="icon-btn" aria-label="Search">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16a6.471 6.471 0 004.23-1.57l.27.28v.79L20 21.5 21.5 20 15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                    </svg>
+                    <span>Search</span>
+                </button>
+
+                <button class="icon-btn" aria-label="Log in">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z" />
+                    </svg>
+                    <span>Log In</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="ticker-wrap container">
+            <div class="ticker">
+                <div class="ticker-label">Breaking Tech</div>
+                <div class="ticker-track">
+                    <div class="ticker-content">
+                        AI startups attract major funding in new innovation wave &nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp;
+                        Global firms race to secure AI infrastructure and chips &nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp;
+                        Digital public infrastructure expands across emerging markets &nbsp;&nbsp;&nbsp; •
+                        &nbsp;&nbsp;&nbsp;
+                        Founders refocus on practical product adoption and monetization
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container page-hero">
+            <article class="page-hero-main">
+                <div class="page-hero-copy">
+                    <span class="eyebrow">Category Page</span>
+                    <h1>Technology, AI, Startups and Digital Infrastructure</h1>
+                    <p>
+                        Follow the latest tech headlines, AI platform competition, startup funding momentum, product
+                        launches, digital infrastructure shifts, and deep analysis on how technology is reshaping
+                        business, government, and everyday life.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#ai-funding-story" class="btn btn-primary">Top Tech Story</a>
+                        <a href="#infrastructure-story" class="btn btn-outline">Digital Infrastructure</a>
+                    </div>
+                </div>
+                <div class="page-hero-image">
+                    <div class="hero-insight">
+                        <strong>Tech Focus This Week</strong>
+                        <span>Capital is still moving into AI, but investors are demanding real adoption, clearer
+                            monetization, and stronger infrastructure discipline.</span>
+                    </div>
+                </div>
+            </article>
+
+            <aside class="page-hero-side">
+                <div class="panel-title">Popular Topics</div>
+
+                <div class="topic-list">
+                    <a href="#ai-funding-story" class="topic-item">
+                        <strong>AI Funding</strong>
+                        <span>18 Stories</span>
+                    </a>
+                    <a href="#infrastructure-story" class="topic-item">
+                        <strong>Infrastructure</strong>
+                        <span>14 Stories</span>
+                    </a>
+                    <a href="#startup-execution-story" class="topic-item">
+                        <strong>Startup Strategy</strong>
+                        <span>16 Stories</span>
+                    </a>
+                    <a href="#platform-race-story" class="topic-item">
+                        <strong>Platform Race</strong>
+                        <span>12 Stories</span>
+                    </a>
+                    <a href="#local-innovation-story" class="topic-item">
+                        <strong>Emerging Markets</strong>
+                        <span>11 Stories</span>
+                    </a>
+                </div>
+            </aside>
+        </section>
+
+        <section class="container main-layout">
+            <div class="content-area">
+
+                <div class="filter-bar">
+                    <div class="filter-pills">
+                        <button class="filter-pill active">All</button>
+                        <button class="filter-pill">AI</button>
+                        <button class="filter-pill">Startups</button>
+                        <button class="filter-pill">Infrastructure</button>
+                        <button class="filter-pill">Platforms</button>
+                        <button class="filter-pill">Innovation</button>
+                    </div>
+
+                    <div class="sort-box">
+                        <label for="sortNews">Sort by:</label>
+                        <select id="sortNews">
+                            <option>Latest</option>
+                            <option>Most Read</option>
+                            <option>Trending</option>
+                            <option>Editor’s Pick</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="featured-row">
+                    <article class="featured-story">
+                        <div class="thumb">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80"
+                                alt="Featured tech story">
+                            <span class="tag">Featured</span>
+                        </div>
+                        <div class="body">
+                            <h2>AI Startups Attract Major Funding as Investors Bet on Practical Adoption</h2>
+                            <p>
+                                Venture capital is still flowing into artificial intelligence, but the market is
+                                becoming more selective. Investors are rewarding startups that can show product-market
+                                fit, measurable customer use, and efficient paths to revenue rather than hype alone.
+                            </p>
+                            <div class="meta">
+                                <span>By Technology Desk</span>
+                                <span>8 mins read • Today</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="mini-feature">
+                        <div class="thumb">
+                            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80"
+                                alt="Mini feature story">
+                        </div>
+                        <div class="body">
+                            <h3>Digital Infrastructure Is Becoming the Quiet Battleground of Growth</h3>
+                            <p>From cloud systems to payments rails and identity layers, more of the tech conversation
+                                is shifting from flashy launches to durable infrastructure.</p>
+                            <div class="meta">
+                                <span>6 mins read</span>
+                                <span>Today</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="articles-grid">
+                    <article class="article-card">
+                        <div class="article-thumb">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80"
+                                alt="AI funding article">
+                            <span class="tag">AI</span>
+                        </div>
+                        <div class="article-body">
+                            <h3>Investors Back AI Tools That Solve Clear Business Problems</h3>
+                            <p>Capital is moving toward products that automate workflows, reduce operating cost, and
+                                improve measurable output for companies.</p>
+                            <a href="#ai-funding-story" class="read-more">Read Story →</a>
+                        </div>
+                    </article>
+
+                    <article class="article-card">
+                        <div class="article-thumb">
+                            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80"
+                                alt="Infrastructure article">
+                            <span class="tag">Infrastructure</span>
+                        </div>
+                        <div class="article-body">
+                            <h3>Cloud, Payments, and Identity Systems Are Defining the Next Build Cycle</h3>
+                            <p>Founders and policy leaders are increasingly focused on the technical rails that enable
+                                scale and trust across products.</p>
+                            <a href="#infrastructure-story" class="read-more">Read Story →</a>
+                        </div>
+                    </article>
+
+                    <article class="article-card">
+                        <div class="article-thumb">
+                            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1000&q=80"
+                                alt="Execution article">
+                            <span class="tag">Startups</span>
+                        </div>
+                        <div class="article-body">
+                            <h3>Execution Is Separating Serious Startups from Presentation-Only Ventures</h3>
+                            <p>Markets are rewarding founders who can ship, iterate, distribute, and monetize rather
+                                than those relying only on vision language.</p>
+                            <a href="#startup-execution-story" class="read-more">Read Story →</a>
+                        </div>
+                    </article>
+
+                    <article class="article-card">
+                        <div class="article-thumb">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80"
+                                alt="Platform race article">
+                            <span class="tag">Platforms</span>
+                        </div>
+                        <div class="article-body">
+                            <h3>Large Platforms Are Racing to Control AI Distribution and Infrastructure</h3>
+                            <p>Competition is expanding beyond models into developer ecosystems, chips, cloud
+                                partnerships, and enterprise workflows.</p>
+                            <a href="#platform-race-story" class="read-more">Read Story →</a>
+                        </div>
+                    </article>
+
+                    <article class="article-card">
+                        <div class="article-thumb">
+                            <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1000&q=80"
+                                alt="Emerging markets article">
+                            <span class="tag">Innovation</span>
+                        </div>
+                        <div class="article-body">
+                            <h3>Emerging Markets Are Building More Localized and Practical Tech Products</h3>
+                            <p>Teams across Africa and other growth regions are focusing on adoption-first tools built
+                                around payments, logistics, identity, and commerce.</p>
+                            <a href="#local-innovation-story" class="read-more">Read Story →</a>
+                        </div>
+                    </article>
+
+                    <article class="article-card">
+                        <div class="article-thumb">
+                            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80"
+                                alt="Policy and tech article">
+                            <span class="tag">Governance</span>
+                        </div>
+                        <div class="article-body">
+                            <h3>Tech Policy Is Becoming More Central to Growth, Trust, and Compliance</h3>
+                            <p>As digital systems become more powerful, governments and regulators are paying closer
+                                attention to standards, privacy, and platform accountability.</p>
+                            <a href="#tech-policy-story" class="read-more">Read Story →</a>
+                        </div>
+                    </article>
+                </div>
+
+                <article class="story-block" id="ai-funding-story">
+                    <div class="story-label">AI Funding</div>
+                    <h2>AI Startups Attract Major Funding as Investors Bet on Practical Adoption</h2>
+                    <div class="story-meta">
+                        <span>Technology Desk</span>
+                        <span>8 mins read</span>
+                        <span>Today</span>
+                    </div>
+
+                    <p>
+                        Artificial intelligence remains one of the strongest magnets for venture funding, but the tone
+                        of the market is changing. The earliest wave of enthusiasm was driven by excitement around
+                        foundation models, rapid product demos, and the sense that every industry would soon be touched
+                        by machine intelligence. That enthusiasm has not disappeared, but it has matured. Investors are
+                        now paying closer attention to which companies are building durable products rather than simply
+                        attaching themselves to a popular theme.
+                    </p>
+
+                    <p>
+                        The strongest fundraising stories are increasingly coming from teams that can show traction in
+                        practical use cases. Startups automating customer support workflows, improving data analysis for
+                        enterprises, accelerating internal documentation, strengthening software development pipelines,
+                        or reducing repetitive operational work are standing out. In other words, the market is
+                        rewarding utility. Many investors still believe AI will create huge long-term platform value,
+                        but in the near term they want evidence that users are adopting products consistently and that
+                        customers are willing to pay for them.
+                    </p>
+
+                    <h3>Why practical products matter more now</h3>
+
+                    <p>
+                        In the first phase of the current AI cycle, novelty was often enough to win attention. A strong
+                        demo could generate social buzz, inbound interest, and even fundraising momentum. But the market
+                        is no longer as easily impressed by superficial capability. Companies now have to answer harder
+                        questions. Can the product integrate into real workflows? Does it save time in measurable ways?
+                        Does it increase revenue, reduce cost, improve accuracy, or help teams operate at a higher
+                        level? Can it retain users once the initial curiosity fades?
+                    </p>
+
+                    <p>
+                        This shift is healthy for the sector. It forces teams to move beyond spectacle and toward
+                        execution. The startups attracting serious checks now are often the ones combining good AI
+                        capability with strong product management, customer understanding, distribution logic, and
+                        infrastructure discipline. They are not just model wrappers chasing headlines. They are building
+                        systems that solve recurring business problems.
+                    </p>
+
+                    <blockquote>
+                        The funding environment is still favorable for AI, but only for companies that can connect
+                        innovation to real customer value.
+                    </blockquote>
+
+                    <p>
+                        Another factor is cost. Investors know that AI products can be expensive to run if the
+                        underlying economics are not carefully designed. Serving customers with high compute usage and
+                        low monetization can quickly become unsustainable. As a result, the best-funded startups are not
+                        only technically interesting; they are economically thoughtful. They understand margins,
+                        pricing, customer segmentation, and usage behavior.
+                    </p>
+
+                    <h3>The next phase of the funding cycle</h3>
+
+                    <p>
+                        The next phase of AI funding is likely to be less about broad hype and more about category
+                        definition. Which companies become the trusted workflow layer for legal teams, finance teams,
+                        hospitals, schools, developers, creators, and government services? Which startups build enough
+                        trust to sit inside core operations rather than being treated as optional experiments? These
+                        questions matter because enduring value will not come only from generating content or answering
+                        prompts. It will come from becoming embedded in decision-making, operations, and system-level
+                        execution.
+                    </p>
+
+                    <p>
+                        For founders, the lesson is clear: raising around AI is still possible, but the strongest path
+                        is to build something people use repeatedly and pay for gladly. For readers and operators, the
+                        broader takeaway is that the AI race is becoming more serious, more competitive, and more
+                        practical. That makes the sector more demanding, but also more credible.
+                    </p>
+                </article>
+
+                <article class="story-block" id="infrastructure-story">
+                    <div class="story-label">Infrastructure</div>
+                    <h2>Digital Infrastructure Is Becoming the Quiet Battleground of Growth</h2>
+                    <div class="story-meta">
+                        <span>Technology Desk</span>
+                        <span>7 mins read</span>
+                        <span>Today</span>
+                    </div>
+
+                    <p>
+                        Much of the public conversation about technology focuses on visible products: apps, platforms,
+                        consumer tools, AI assistants, and social experiences. Yet underneath these headlines, the real
+                        long-term contest is often taking place in digital infrastructure. The systems that enable
+                        identity verification, payments, cloud storage, data pipelines, secure messaging, compliance,
+                        device management, and workflow integration are increasingly central to whether products can
+                        scale or even survive.
+                    </p>
+
+                    <p>
+                        Founders and executives are paying closer attention to these layers because the market has grown
+                        more demanding. Customers expect reliability, speed, security, and consistency. Regulators
+                        expect better standards and stronger accountability. Enterprises want tools that integrate
+                        cleanly into existing systems. Governments want digital services that can reach citizens at
+                        scale. None of these expectations can be met with polished interfaces alone. They require
+                        infrastructure that works in difficult real-world conditions.
+                    </p>
+
+                    <h3>Infrastructure is no longer a back-office topic</h3>
+
+                    <p>
+                        What used to be seen as purely technical back-end work is now becoming a strategic business
+                        discussion. A payments rail is not just an engineering problem; it affects conversion and trust.
+                        Identity systems are not just database design choices; they shape onboarding, compliance, and
+                        fraud prevention. Cloud architecture is not just a hosting decision; it determines cost
+                        structure, reliability, and scalability. The same applies to developer tools, APIs, and security
+                        layers.
+                    </p>
+
+                    <p>
+                        This is especially important in emerging markets where infrastructure gaps can shape product
+                        design from the very beginning. Teams cannot always assume perfect connectivity, mature payments
+                        coverage, or universal identity systems. That means builders who understand local conditions
+                        often have an advantage. They design around actual behavior rather than idealized assumptions.
+                        The result is often more resilient, more practical technology.
+                    </p>
+
+                    <blockquote>
+                        The products that appear simplest to users are often supported by the most sophisticated
+                        infrastructure decisions behind the scenes.
+                    </blockquote>
+
+                    <p>
+                        Investors have also become more attentive to this layer. Even when they back consumer-facing
+                        products, they increasingly ask whether the company controls enough of the underlying value
+                        chain to defend its margins and service quality. A startup that depends too heavily on unstable
+                        external systems may struggle to deliver consistency. By contrast, companies with stronger
+                        infrastructure understanding may be better positioned to scale sustainably.
+                    </p>
+
+                    <h3>Why this matters for the next generation of builders</h3>
+
+                    <p>
+                        For new founders, the lesson is not that every startup must build everything from scratch. That
+                        would often be inefficient. The lesson is that infrastructure literacy matters. Teams need to
+                        understand what layers they are relying on, what risks those dependencies create, and where
+                        differentiation may come from. Sometimes the best company in a category is not the one with the
+                        loudest branding but the one with the strongest operational rails.
+                    </p>
+
+                    <p>
+                        As the technology market matures, more value will be created by companies that can combine
+                        product elegance with infrastructure seriousness. That means fewer shallow builds and more
+                        systems thinking. It also means readers should pay closer attention to invisible layers, because
+                        the future of many digital products will be decided there long before users notice the outcome.
+                    </p>
+                </article>
+
+                <article class="story-block" id="startup-execution-story">
+                    <div class="story-label">Startup Strategy</div>
+                    <h2>Execution Is Separating Serious Startups from Presentation-Only Ventures</h2>
+                    <div class="story-meta">
+                        <span>Technology Desk</span>
+                        <span>7 mins read</span>
+                        <span>Today</span>
+                    </div>
+
+                    <p>
+                        In every growth cycle, there is a period when ideas appear more valuable than execution. Strong
+                        pitch language, attractive decks, big narratives, and the promise of category leadership can
+                        attract attention quickly. But over time the market becomes more disciplined. Customers start
+                        asking harder questions. Investors become more selective. Operators compare promise with
+                        delivery. That is the stage many technology ecosystems are moving into now, and it is one where
+                        execution matters more than ever.
+                    </p>
+
+                    <p>
+                        Startups that ship consistently, improve quickly, learn from users, and refine their
+                        go-to-market motion are increasingly outperforming ventures that rely mostly on appearance. This
+                        does not mean storytelling is unimportant. Storytelling still matters because it shapes belief,
+                        direction, and fundraising. But storytelling without product discipline does not survive long in
+                        a tougher market.
+                    </p>
+
+                    <h3>Why execution now matters more</h3>
+
+                    <p>
+                        There are several reasons. First, capital is more thoughtful. Investors want stronger evidence
+                        that a team can move beyond concept into performance. Second, customers have more options. If
+                        one product fails to deliver, switching costs are often lower than founders imagine. Third,
+                        distribution is harder. It is no longer enough to launch and hope visibility will carry the
+                        product. Startups must actively earn attention, trust, and retention.
+                    </p>
+
+                    <p>
+                        The best-performing teams are typically not the loudest. They are the ones solving operational
+                        problems every week. They improve onboarding flows. They fix adoption bottlenecks. They
+                        strengthen pricing models. They identify which user segment actually converts. They simplify
+                        complexity. They build internal operating rhythm. In short, they turn product ambition into
+                        structured execution.
+                    </p>
+
+                    <blockquote>
+                        In a disciplined market, velocity with clarity becomes more valuable than vision without
+                        evidence.
+                    </blockquote>
+
+                    <p>
+                        This matters especially in technology because the environment changes quickly. Market conditions
+                        shift, platform dependencies evolve, user behavior changes, and competitors respond. Teams that
+                        cannot execute consistently often fall behind even when they begin with strong ideas. Meanwhile,
+                        teams that operate well can improve a merely good idea into a durable product.
+                    </p>
+
+                    <h3>What serious execution looks like</h3>
+
+                    <p>
+                        Serious execution is not just coding fast. It includes product judgment, commercial awareness,
+                        customer listening, operational consistency, and strategic discipline. It is knowing what to
+                        build now, what to postpone, and what not to build at all. It is understanding that speed
+                        without direction creates waste, while direction without action creates stagnation.
+                    </p>
+
+                    <p>
+                        For founders, this means their strongest competitive edge may not be brilliance alone. It may be
+                        the ability to create a company that learns quickly and moves reliably. For the wider tech
+                        ecosystem, the rise of execution as a differentiator is a positive sign. It suggests that
+                        markets are becoming more serious, more mature, and more likely to reward substance over noise.
+                    </p>
+                </article>
+
+                <article class="story-block" id="platform-race-story">
+                    <div class="story-label">Platforms</div>
+                    <h2>Large Platforms Are Racing to Control AI Distribution and Infrastructure</h2>
+                    <div class="story-meta">
+                        <span>Technology Desk</span>
+                        <span>8 mins read</span>
+                        <span>Today</span>
+                    </div>
+
+                    <p>
+                        The contest around artificial intelligence is no longer limited to model quality. It has
+                        expanded into a broader battle for distribution, infrastructure, enterprise integration, and
+                        developer attention. Large technology companies understand that the long-term winners in AI may
+                        not simply be the ones with the smartest models, but the ones that become the default layer
+                        through which businesses and users access those capabilities.
+                    </p>
+
+                    <p>
+                        This is why the competition has become more complex. Cloud providers want AI workloads on their
+                        infrastructure. Device makers want AI deeply integrated into operating systems and hardware.
+                        Enterprise software firms want AI embedded in daily business workflows. Developer platforms want
+                        to become the place where applications are built and shipped. Chip companies want to define the
+                        economics of performance and scale. Each layer matters because each layer influences who
+                        captures value.
+                    </p>
+
+                    <h3>The race is really about position</h3>
+
+                    <p>
+                        A great model can generate interest, but positioning determines durability. A company that
+                        controls workflow integration may have more consistent revenue than one that only supplies raw
+                        capability. A firm that owns the relationship with developers may shape the ecosystem even if
+                        others produce competitive models. A cloud provider that becomes the preferred infrastructure
+                        for AI deployment can benefit from the whole category’s expansion without owning every visible
+                        brand.
+                    </p>
+
+                    <p>
+                        This is why partnerships, acquisitions, and ecosystem tools are becoming as important as model
+                        announcements. Companies are trying to secure strategic position. Some are building productivity
+                        suites around AI. Others are embedding assistants into communication, coding, search, or
+                        enterprise management tools. Still others are focusing on chip supply, orchestration systems,
+                        and security layers. These moves are not random. They reflect the belief that the AI economy
+                        will be decided across multiple layers at once.
+                    </p>
+
+                    <blockquote>
+                        The AI platform race is not only about who builds intelligence, but about who controls access,
+                        usage, and economic flow around that intelligence.
+                    </blockquote>
+
+                    <p>
+                        For startups, this creates both opportunity and risk. Opportunity, because large platforms
+                        expand the market and normalize user behavior. Risk, because dependency on those platforms can
+                        become dangerous if pricing, access rules, or competitive priorities change. As a result,
+                        smaller companies must think carefully about which layers they rely on and where they create
+                        distinct value.
+                    </p>
+
+                    <h3>Why the next stage will be more strategic</h3>
+
+                    <p>
+                        The next stage of the race will likely focus more on ecosystem strategy than public spectacle.
+                        Users will care less about who announced what first and more about which systems actually
+                        improve work. Enterprises will care about reliability, compliance, integration, and cost.
+                        Developers will care about speed, documentation, APIs, and deployment flexibility. Investors
+                        will care about monetization and defensibility.
+                    </p>
+
+                    <p>
+                        That makes the competition more demanding. It also makes it more interesting. The winners may
+                        come from different layers than many casual observers expect. What looks like a model race on
+                        the surface is becoming an infrastructure and distribution contest underneath.
+                    </p>
+                </article>
+
+                <article class="story-block" id="local-innovation-story">
+                    <div class="story-label">Emerging Markets</div>
+                    <h2>Emerging Markets Are Building More Localized and Practical Tech Products</h2>
+                    <div class="story-meta">
+                        <span>Technology Desk</span>
+                        <span>7 mins read</span>
+                        <span>Today</span>
+                    </div>
+
+                    <p>
+                        Across emerging markets, technology founders are increasingly moving away from imitation-first
+                        models and toward more localized product design. This is not because they no longer watch global
+                        trends. They do. But they are becoming more disciplined about adapting technology to the
+                        realities of local payments, logistics, regulation, trust systems, and consumer behavior. In
+                        many cases, this makes their products more practical than imported models that assume conditions
+                        that do not always exist.
+                    </p>
+
+                    <p>
+                        The shift is visible across multiple sectors. Commerce tools are being adapted to fragmented
+                        retail systems. Identity-linked services are being designed around real onboarding friction.
+                        Payment products are acknowledging the coexistence of formal banking, mobile money, cash,
+                        agents, and inconsistent digital behavior. Logistics startups are building around road
+                        realities, local vendor relationships, and settlement patterns. Education and health tools are
+                        being shaped by device limitations and affordability concerns.
+                    </p>
+
+                    <h3>Localization is becoming a strategic advantage</h3>
+
+                    <p>
+                        For a long time, some founders believed the strongest route to growth was simply to copy what
+                        worked in larger markets and localize only the interface. That approach had limits. Users do not
+                        just need familiar design; they need products that fit the structure of their lives. A platform
+                        that ignores trust, connectivity, payment friction, and informal operating patterns may look
+                        polished but still fail in practice.
+                    </p>
+
+                    <p>
+                        By contrast, companies that understand their environment can design more intelligently. They can
+                        reduce onboarding friction, build more realistic workflows, and create distribution systems that
+                        match how people already move through markets. This does not make the work easier. In fact, it
+                        often makes it more complex. But it also creates stronger product-market fit and more durable
+                        defensibility.
+                    </p>
+
+                    <blockquote>
+                        The most powerful local technology is often not the most glamorous. It is the one that
+                        understands the actual conditions under which people live, work, buy, and trust.
+                    </blockquote>
+
+                    <p>
+                        This trend also matters for investors and partners. It suggests that evaluating startups in
+                        emerging markets requires more than checking whether they resemble well-known global models. The
+                        real question is whether they solve real regional problems in ways that can scale sustainably.
+                        Companies that do this well may appear narrow at first, but they often build deeper relevance
+                        and stronger adoption.
+                    </p>
+
+                    <h3>What this means for the future</h3>
+
+                    <p>
+                        The future of emerging-market technology may belong to companies that blend global product
+                        discipline with local operational understanding. They will not reject international best
+                        practices. Instead, they will adapt them intelligently. In doing so, they may create products
+                        that are not only valuable locally, but also instructive globally. Markets that require
+                        resilience often produce builders who learn to solve harder problems well.
+                    </p>
+
+                    <p>
+                        For readers, the key lesson is that innovation should not only be measured by novelty. It should
+                        also be measured by relevance, usability, and context awareness. As more local ecosystems
+                        mature, practical innovation may become one of their most important strengths.
+                    </p>
+                </article>
+
+                <article class="story-block" id="tech-policy-story">
+                    <div class="story-label">Policy & Regulation</div>
+                    <h2>Tech Policy Is Becoming More Central to Growth, Trust, and Compliance</h2>
+                    <div class="story-meta">
+                        <span>Technology Desk</span>
+                        <span>7 mins read</span>
+                        <span>Today</span>
+                    </div>
+
+                    <p>
+                        Technology policy used to sit at the edge of mainstream product discussion. Many founders
+                        treated regulation as something to think about later, after growth had already been achieved.
+                        That approach is becoming harder to sustain. As digital products become more deeply involved in
+                        payments, communications, identity, media, data processing, and public infrastructure, policy is
+                        moving closer to the center of strategic planning.
+                    </p>
+
+                    <p>
+                        This does not mean innovation must slow down. But it does mean serious companies now think more
+                        carefully about privacy, interoperability, platform accountability, data governance, and
+                        sector-specific standards. In some cases, regulation creates friction. In others, it creates
+                        trust. A well-designed compliance approach can make a product more credible to customers,
+                        partners, and enterprise buyers.
+                    </p>
+
+                    <h3>Trust is now a growth variable</h3>
+
+                    <p>
+                        In digital markets, trust is not abstract. It influences onboarding, retention, partnerships,
+                        and long-term market access. A product that feels unsafe with user data or unclear in how it
+                        operates may lose adoption even if the technology is strong. Likewise, a company that cannot
+                        navigate licensing, reporting obligations, or sector rules may struggle to scale despite genuine
+                        demand.
+                    </p>
+
+                    <p>
+                        This is one reason tech policy matters more today than before. It shapes the conditions under
+                        which products can operate credibly. The companies that treat compliance as part of product
+                        quality may ultimately be more durable than those that view it only as administrative burden.
+                        This is particularly true in areas like fintech, health, education, identity, and AI-driven
+                        systems.
+                    </p>
+
+                    <blockquote>
+                        The next generation of trusted tech companies will likely be those that understand not just code
+                        and design, but also responsibility and compliance.
+                    </blockquote>
+
+                    <p>
+                        Governments are also changing their posture. As digital services become more influential, public
+                        authorities are paying closer attention to standards, competition issues, and consumer
+                        protection. This will create moments of tension, but it may also create opportunities for
+                        companies that are ready to engage constructively. Firms that build with policy awareness from
+                        the beginning may move faster later because they avoid preventable barriers.
+                    </p>
+
+                    <h3>Policy as part of product maturity</h3>
+
+                    <p>
+                        For founders, the practical lesson is not to become policy experts overnight. It is to recognize
+                        that regulation is part of product maturity. Products do not exist in a vacuum. They operate
+                        within legal, social, and institutional frameworks. The more powerful a product becomes, the
+                        more those frameworks matter.
+                    </p>
+
+                    <p>
+                        For the broader tech ecosystem, this is a sign of maturity rather than weakness. A market that
+                        takes trust seriously is often a market preparing for scale. And a company that understands both
+                        innovation and responsibility is usually better positioned for long-term relevance.
+                    </p>
+                </article>
+
+            </div>
+
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <div class="sidebar-title">Trending Now</div>
+
+                    <div class="trending-list">
+                        <a href="#ai-funding-story" class="trending-item">
+                            <div class="trend-num">1</div>
+                            <div>
+                                <h4>AI Startups Attract Major Funding</h4>
+                                <p>The strongest tech story currently driving investor and founder discussion.</p>
+                            </div>
+                        </a>
+
+                        <a href="#platform-race-story" class="trending-item">
+                            <div class="trend-num">2</div>
+                            <div>
+                                <h4>Platform Giants Expand the AI Race</h4>
+                                <p>More competition is moving into infrastructure, access, and workflow control.</p>
+                            </div>
+                        </a>
+
+                        <a href="#local-innovation-story" class="trending-item">
+                            <div class="trend-num">3</div>
+                            <div>
+                                <h4>Localized Products Gain Ground</h4>
+                                <p>Emerging-market founders are designing more practical and context-aware systems.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <div class="sidebar-title">Tech Watch</div>
+
+                    <div class="watch-list">
+                        <div class="watch-item">
+                            <div>
+                                <strong>AI Infrastructure</strong>
+                                <span>Cloud and compute focus</span>
+                            </div>
+                            <div class="status">Hot</div>
+                        </div>
+
+                        <div class="watch-item">
+                            <div>
+                                <strong>Startup Funding</strong>
+                                <span>Selective but active</span>
+                            </div>
+                            <div class="status">Open</div>
+                        </div>
+
+                        <div class="watch-item">
+                            <div>
+                                <strong>Digital Identity</strong>
+                                <span>Policy relevance rising</span>
+                            </div>
+                            <div class="status">Watch</div>
+                        </div>
+
+                        <div class="watch-item">
+                            <div>
+                                <strong>Enterprise AI</strong>
+                                <span>Adoption still growing</span>
+                            </div>
+                            <div class="status">Active</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card newsletter">
+                    <h3>Stay Updated</h3>
+                    <p>Subscribe for technology headlines, startup funding updates, AI news, and innovation analysis.
+                    </p>
+                    <form id="newsletterForm">
+                        <input type="email" id="emailInput" placeholder="Enter your email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div class="socials">
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="Twitter">x</a>
+                <a href="#" aria-label="YouTube">▶</a>
+                <a href="#" aria-label="Pinterest">p</a>
+                <a href="#" aria-label="Instagram">◎</a>
+            </div>
+            <p class="footer-note">© 2026 The Click Report - All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const mobileDrawer = document.getElementById("mobileDrawer");
+        const drawerOverlay = document.getElementById("drawerOverlay");
+        const drawerClose = document.getElementById("drawerClose");
+
+        function openDrawer() {
+            mobileDrawer.classList.add("open");
+            drawerOverlay.classList.add("show");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeDrawer() {
+            mobileDrawer.classList.remove("open");
+            drawerOverlay.classList.remove("show");
+            document.body.style.overflow = "";
+        }
+
+        menuBtn.addEventListener("click", openDrawer);
+        drawerClose.addEventListener("click", closeDrawer);
+        drawerOverlay.addEventListener("click", closeDrawer);
+
+        const newsletterForm = document.getElementById("newsletterForm");
+        const emailInput = document.getElementById("emailInput");
+
+        newsletterForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const email = emailInput.value.trim();
+
+            if (!email) {
+                alert("Please enter your email address.");
+                return;
+            }
+
+            alert("Subscription successful for: " + email);
+            emailInput.value = "";
+        });
+
+        const filterPills = document.querySelectorAll(".filter-pill");
+        filterPills.forEach((pill) => {
+            pill.addEventListener("click", () => {
+                filterPills.forEach((item) => item.classList.remove("active"));
+                pill.classList.add("active");
+            });
+        });
+    </script>
+</body>
+
+</html>
