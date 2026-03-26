@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nigeria’s Economy Shows Signs of Recovery as Inflation Slows - The Click Report</title>
+    <meta name="description"
+        content="Read the full story on Nigeria’s economy showing signs of recovery as inflation slows, with analysis on fiscal reforms, business sentiment, household pressure, banking, and investor confidence." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0f3b7a;
+            --primary-dark: #0b2f62;
+            --accent: #c61f26;
+            --accent-dark: #a8171d;
+            --gold: #e0b24b;
+            --text: #1e2430;
+            --muted: #687385;
+            --bg: #eef1f5;
+            --white: #ffffff;
+            --border: #d8dee8;
+            --shadow: 0 10px 30px rgba(15, 59, 122, .08);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --container: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: linear-gradient(180deg, #f6f8fb 0%, #eef2f7 100%);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: min(100% - 32px, var(--container));
+            margin-inline: auto;
+        }
+
+        .topbar {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: var(--white);
+            border-bottom: 4px solid #d7dde7;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            min-height: 82px;
+            padding: 10px 0;
+        }
+
+        .left-cluster,
+        .right-cluster {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex: 1;
+        }
+
+        .right-cluster {
+            justify-content: flex-end;
+        }
+
+        .brand-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-width: 260px;
+        }
+
+        .brand {
+            font-weight: 900;
+            font-size: 2rem;
+            letter-spacing: .4px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .brand .blue {
+            color: #f4f7ff;
+        }
+
+        .brand .red {
+            color: #ff4040;
+        }
+
+        .tagline {
+            margin-top: 4px;
+            font-size: .9rem;
+            color: #d7e4ff;
+            font-weight: 600;
+        }
+
+        .menu-btn,
+        .icon-btn,
+        .audio-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--white);
+            font-weight: 700;
+            font-size: .94rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .menu-btn:hover,
+        .icon-btn:hover,
+        .audio-btn:hover {
+            opacity: .82;
+            transform: translateY(-1px);
+        }
+
+        .hamburger {
+            width: 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            height: 3px;
+            width: 100%;
+            background: var(--white);
+            border-radius: 50px;
+        }
+
+        .quick-links {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .quick-links a {
+            font-size: .9rem;
+            font-weight: 700;
+            color: #e9f0ff;
+            padding: 8px 10px;
+            border-radius: 999px;
+            transition: .25s ease;
+        }
+
+        .quick-links a:hover,
+        .quick-links a.active {
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+        }
+
+        .icon-btn svg,
+        .audio-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .audio-btn {
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, .12);
+            border: 1px solid rgba(255, 255, 255, .15);
+            border-radius: 999px;
+        }
+
+        .mobile-drawer {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: min(320px, 88vw);
+            background: #102e5f;
+            color: #fff;
+            padding: 26px 20px;
+            transform: translateX(-100%);
+            transition: .35s ease;
+            z-index: 1200;
+            box-shadow: 20px 0 40px rgba(0, 0, 0, .18);
+        }
+
+        .mobile-drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 16, 32, .45);
+            opacity: 0;
+            pointer-events: none;
+            transition: .25s ease;
+            z-index: 1100;
+        }
+
+        .drawer-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .drawer-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .drawer-nav {
+            display: grid;
+            gap: 12px;
+        }
+
+        .drawer-nav a {
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .06);
+            font-weight: 700;
+        }
+
+        .ticker-wrap {
+            margin-top: 16px;
+        }
+
+        .ticker {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .ticker-label {
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            font-weight: 800;
+            padding: 14px 18px;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            font-size: .92rem;
+        }
+
+        .ticker-track {
+            overflow: hidden;
+            position: relative;
+            padding: 0 18px;
+            white-space: nowrap;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: tickerMove 18s linear infinite;
+            color: #23314d;
+            font-weight: 700;
+            font-size: .98rem;
+        }
+
+        @keyframes tickerMove {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .breadcrumb-wrap {
+            margin-top: 18px;
+        }
+
+        .breadcrumb {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 18px;
+            box-shadow: var(--shadow);
+            color: #5d697f;
+            font-size: .95rem;
+            font-weight: 600;
+        }
+
+        .breadcrumb a {
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        .post-layout {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 340px;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .post-main {
+            display: grid;
+            gap: 18px;
+        }
+
+        .post-header {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .post-hero {
+            position: relative;
+            height: 470px;
+            background:
+                linear-gradient(rgba(10, 25, 54, .12), rgba(10, 25, 54, .12)),
+                url('https://images.unsplash.com/photo-1519996529931-28324d5a630e?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+        }
+
+        .post-tag {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            background: rgba(15, 59, 122, .94);
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: .76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .post-header-body {
+            padding: 28px 28px 24px;
+        }
+
+        .post-title {
+            font-family: "Merriweather", serif;
+            font-size: 2.8rem;
+            line-height: 1.12;
+            color: #18345f;
+            margin-bottom: 16px;
+        }
+
+        .post-subtitle {
+            color: #536178;
+            font-size: 1.08rem;
+            margin-bottom: 18px;
+            max-width: 900px;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f7;
+        }
+
+        .meta-left,
+        .meta-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: #6d7789;
+            font-size: .92rem;
+            font-weight: 700;
+        }
+
+        .author-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #f4f8ff;
+            border: 1px solid #dbe6fb;
+            padding: 8px 12px;
+            border-radius: 999px;
+            color: #1e3b67;
+        }
+
+        .author-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .post-tools {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .tool-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tool-btn {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: #1f3558;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: .9rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .tool-btn:hover {
+            background: #f5f8fd;
+        }
+
+        .tool-btn.primary {
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .article-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .article-card p {
+            color: #334158;
+            margin-bottom: 20px;
+            font-size: 1.03rem;
+        }
+
+        .article-card .lead {
+            font-size: 1.12rem;
+            color: #243654;
+            font-weight: 600;
+        }
+
+        .article-card h2 {
+            font-family: "Merriweather", serif;
+            color: #18345f;
+            font-size: 1.55rem;
+            line-height: 1.25;
+            margin: 34px 0 14px;
+        }
+
+        .article-card blockquote {
+            margin: 26px 0;
+            padding: 20px 20px 20px 18px;
+            border-left: 5px solid var(--accent);
+            background: linear-gradient(180deg, #fff8f8 0%, #fff 100%);
+            border-radius: 14px;
+            color: #21314d;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .inline-highlight {
+            margin: 26px 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .highlight-card {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            background: linear-gradient(180deg, #fff 0%, #f8fbff 100%);
+        }
+
+        .highlight-card strong {
+            display: block;
+            color: #18345f;
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+        }
+
+        .highlight-card span {
+            color: #657187;
+            font-size: .93rem;
+            font-weight: 600;
+        }
+
+        .article-audio {
+            margin-top: 24px;
+            padding: 20px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--accent-dark), #e32830);
+            color: #fff;
+        }
+
+        .article-audio h3 {
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .article-audio p {
+            color: #d8e6ff;
+            margin-bottom: 14px;
+            font-size: .96rem;
+        }
+
+        .article-audio audio {
+            width: 100%;
+        }
+
+        .tags-card,
+        .author-card,
+        .related-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: .88rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            margin-bottom: 16px;
+        }
+
+        .tag-list {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tag-link {
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: #fff;
+            color: #21406f;
+            font-size: .9rem;
+            font-weight: 800;
+        }
+
+        .author-card-inner {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .author-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 1.4rem;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .author-info h3 {
+            color: #19365f;
+            margin-bottom: 6px;
+            font-size: 1.15rem;
+        }
+
+        .author-info p {
+            color: #647086;
+            font-size: .96rem;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .related-item {
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            background: #fff;
+            transition: .3s ease;
+        }
+
+        .related-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .related-thumb {
+            height: 180px;
+            position: relative;
+        }
+
+        .related-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .related-body {
+            padding: 16px;
+        }
+
+        .related-body h4 {
+            color: #1c3154;
+            font-size: 1rem;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .related-body p {
+            color: #697488;
+            font-size: .9rem;
+            margin-bottom: 10px;
+            line-height: 1.55;
+        }
+
+        .mini-meta {
+            color: #7c8798;
+            font-size: .84rem;
+            font-weight: 700;
+        }
+
+        .sidebar {
+            display: grid;
+            gap: 18px;
+            position: sticky;
+            top: 110px;
+        }
+
+        .sidebar-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: .88rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            margin-bottom: 16px;
+        }
+
+        .trending-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .trending-item {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition: .25s ease;
+        }
+
+        .trending-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .trend-num {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            color: var(--accent);
+            background: #fff4f4;
+            border: 1px solid #ffd9dc;
+        }
+
+        .trending-item h4 {
+            color: #1d3152;
+            font-size: .98rem;
+            line-height: 1.35;
+            margin-bottom: 4px;
+        }
+
+        .trending-item p {
+            color: #6d7789;
+            font-size: .88rem;
+            line-height: 1.5;
+        }
+
+        .quick-facts {
+            display: grid;
+            gap: 12px;
+        }
+
+        .fact-item {
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: #f9fbff;
+        }
+
+        .fact-item strong {
+            display: block;
+            color: #19365f;
+            margin-bottom: 5px;
+        }
+
+        .fact-item span {
+            color: #687385;
+            font-size: .92rem;
+        }
+
+        .newsletter {
+            background: linear-gradient(135deg, var(--accent-dark), #e32830);
+            color: #fff;
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .newsletter h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .newsletter p {
+            color: #d8e6ff;
+            font-size: .94rem;
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+
+        .newsletter input {
+            width: 100%;
+            height: 48px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            padding: 0 14px;
+            margin-bottom: 10px;
+        }
+
+        .newsletter button {
+            width: 100%;
+            height: 48px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: 28px;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            padding: 30px 0 40px;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            text-align: center;
+        }
+
+        .socials {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .socials a {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(180deg, #ffffff, #edf3fb);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            color: var(--accent);
+            font-weight: 900;
+            transition: .25s ease;
+        }
+
+        .socials a:hover {
+            transform: translateY(-3px);
+            color: var(--accent);
+        }
+
+        .footer-note {
+            color: #6d788b;
+            font-weight: 600;
+            font-size: .95rem;
+        }
+
+        .floating-audio-panel {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 1001;
+            width: min(360px, calc(100vw - 28px));
+            background: #fff;
+            border: 1px solid var(--border);
+            box-shadow: 0 18px 50px rgba(15, 59, 122, .18);
+            border-radius: 18px;
+            overflow: hidden;
+            transform: translateY(130%);
+            transition: .35s ease;
+        }
+
+        .floating-audio-panel.show {
+            transform: translateY(0);
+        }
+
+        .floating-audio-head {
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .floating-audio-head h4 {
+            font-size: 1rem;
+        }
+
+        .floating-audio-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .floating-audio-body {
+            padding: 16px;
+        }
+
+        .floating-audio-body p {
+            color: #5e6a80;
+            margin-bottom: 12px;
+            font-size: .94rem;
+        }
+
+        .floating-audio-body audio {
+            width: 100%;
+        }
+
+        @media (max-width: 1100px) {
+
+            .post-layout,
+            .related-grid,
+            .inline-highlight {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .topbar-inner {
+                flex-wrap: wrap;
+            }
+
+            .left-cluster,
+            .right-cluster {
+                flex: unset;
+            }
+
+            .brand-wrap {
+                order: -1;
+                width: 100%;
+            }
+
+            .quick-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .ticker {
+                grid-template-columns: 1fr;
+            }
+
+            .ticker-label {
+                text-align: center;
+            }
+
+            .post-hero {
+                height: 300px;
+            }
+
+            .post-title {
+                font-size: 2rem;
+            }
+
+            .article-card {
+                padding: 24px 18px;
+            }
+
+            .post-header-body {
+                padding: 22px 18px;
+            }
+
+            .right-cluster .icon-btn span {
+                display: none;
+            }
+
+            .audio-btn span {
+                display: none;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .brand {
+                font-size: 1.55rem;
+            }
+
+            .tagline {
+                font-size: .78rem;
+            }
+
+            .post-title {
+                font-size: 1.7rem;
+            }
+
+            .post-subtitle {
+                font-size: .98rem;
+            }
+        }
+    
+        .long-additional-article {
+            margin-top: 60px;
+            padding-top: 50px;
+            border-top: 2px solid var(--border);
+        }
+        .long-additional-article h2 {
+            font-family: "Merriweather", serif;
+            color: #18345f;
+            font-size: 2.1rem;
+            line-height: 1.25;
+            margin: 0 0 16px;
+        }
+        .long-additional-article p {
+            color: #334158;
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+        .long-additional-article h3 {
+            color: #1e3153;
+            font-size: 1.4rem;
+            margin: 32px 0 14px;
+        }
+        .long-additional-article blockquote {
+            margin: 30px 0;
+            padding: 24px 24px 24px 22px;
+            border-left: 5px solid var(--accent);
+            background: linear-gradient(180deg, #fff8f8 0%, #fff 100%);
+            border-radius: 14px;
+            color: #21314d;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+</style>
+</head>
+
+<body>
+
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <aside class="mobile-drawer" id="mobileDrawer">
+        <div class="drawer-head">
+            <strong>Menu</strong>
+            <button class="drawer-close" id="drawerClose">&times;</button>
+        </div>
+        <nav class="drawer-nav">
+<a href="index.html">Home</a>
+            <a href="politics.html">Politics</a>
+            <a href="category.html">Business</a>
+            <a href="tech.html">Technology</a>
+            <a href="#">Sports</a>
+            <a href="audio.html">Audio Reports</a>
+            <a href="video.html">Videos</a>
+            <a href="#">Contact</a>
+        </nav>
+    </aside>
+
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="left-cluster">
+                <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span>MENU</span>
+                </button>
+
+                <nav class="quick-links">
+                    <a href="index.html">Home</a>
+                    <a href="politics.html">Politics</a>
+                    <a href="category.html">Business</a>
+                    <a href="tech.html">Tech</a>
+                    <a href="#">Sports</a>
+                </nav>
+            </div>
+
+            <div class="brand-wrap">
+                <div class="brand">
+                    <span class="blue">THE CLICK</span> <span class="red">REPORT</span>
+                </div>
+                <div class="tagline">Your 360° View of the News</div>
+            </div>
+
+            <div class="right-cluster">
+                <button class="audio-btn" id="audioToggle">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02zm0-7v2.06c2.89.86 5 3.54 5 6.94s-2.11 6.08-5 6.94V23c4.01-.91 7-4.49 7-9s-2.99-8.09-7-9z" />
+                    </svg>
+                    <span>Audio</span>
+                </button>
+
+                <button class="icon-btn" aria-label="Search">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16a6.471 6.471 0 004.23-1.57l.27.28v.79L20 21.5 21.5 20 15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                    </svg>
+                    <span>Search</span>
+                </button>
+
+                <button class="icon-btn" aria-label="Log in">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z" />
+                    </svg>
+                    <span>Log In</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="ticker-wrap container">
+            <div class="ticker">
+                <div class="ticker-label">Breaking News</div>
+                <div class="ticker-track">
+                    <div class="ticker-content">
+                        Global oil prices surge amid Middle East tensions &nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp;
+                        Nigeria’s economy shows signs of recovery as inflation slows &nbsp;&nbsp;&nbsp; •
+                        &nbsp;&nbsp;&nbsp;
+                        Banks report strong Q1 profits &nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp;
+                        AI startups attract major funding
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="breadcrumb-wrap container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> / <a href="category.html">Business</a> / Nigeria’s Economy Shows Signs of
+                Recovery as Inflation Slows
+            </div>
+        </section>
+
+        <section class="container post-layout">
+            <div class="post-main">
+
+                <article class="post-header">
+                    <div class="post-hero">
+                        <span class="post-tag">Top Story</span>
+                    </div>
+
+                    <div class="post-header-body">
+                        <h1 class="post-title">Nigeria’s Economy Shows Signs of Recovery as Inflation Slows</h1>
+                        <p class="post-subtitle">
+                            Economists say recent fiscal reforms and currency stabilization are beginning to ease
+                            pressure on businesses and households, with early indicators pointing to renewed confidence
+                            across trade, banking, and investment activity.
+                        </p>
+
+                        <div class="post-meta">
+                            <div class="meta-left">
+                                <span class="author-badge">
+                                    <span class="author-dot"></span>
+                                    By Editorial Desk
+                                </span>
+                                <span>Published: March 24, 2026</span>
+                                <span>8 mins read</span>
+                            </div>
+
+                            <div class="meta-right">
+                                <span>Business</span>
+                                <span>Economy</span>
+                                <span>Featured</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="post-tools">
+                    <div class="tool-group">
+                        <button class="tool-btn primary" id="listenArticleBtn">Listen to Article</button>
+                        <button class="tool-btn" onclick="window.print()">Print</button>
+                        <button class="tool-btn">Share</button>
+                        <button class="tool-btn">Save Story</button>
+                    </div>
+
+                    <div class="tool-group">
+                        <button class="tool-btn" id="decreaseText">A-</button>
+                        <button class="tool-btn" id="increaseText">A+</button>
+                    </div>
+                </div>
+
+                <article class="article-card" id="articleContent">
+                    <p class="lead">
+                        After months of pressure on households, traders, and businesses, new data and market sentiment
+                        suggest that Nigeria may be entering a more stable phase. While challenges remain, analysts say
+                        inflation is slowing enough to give both consumers and companies some breathing room.
+                    </p>
+
+                    <p>
+                        The signs are not dramatic enough to suggest that every sector has fully recovered, but they are
+                        strong enough to change the tone of the conversation. Business owners who had been operating in
+                        a climate of uncertainty are beginning to plan with more confidence. Households are still
+                        cautious, but the pace of price increases appears less aggressive than it was during the most
+                        difficult periods of recent economic strain.
+                    </p>
+
+                    <p>
+                        This shift is especially important because inflation had become one of the most visible
+                        pressures across the economy. It affected food prices, transportation costs, imported goods,
+                        rent expectations, and working capital for businesses. When inflation begins to slow, even
+                        before prices materially fall, it changes expectations. And in an economy driven heavily by
+                        sentiment and informal market behavior, expectation itself matters.
+                    </p>
+
+                    <div class="inline-highlight">
+                        <div class="highlight-card">
+                            <strong>Inflation</strong>
+                            <span>Early signs point to easing pressure on goods and services.</span>
+                        </div>
+                        <div class="highlight-card">
+                            <strong>Business Confidence</strong>
+                            <span>Firms are beginning to make calmer short-term planning decisions.</span>
+                        </div>
+                        <div class="highlight-card">
+                            <strong>Market Sentiment</strong>
+                            <span>Banking, trade, and investor attention are showing cautious optimism.</span>
+                        </div>
+                    </div>
+
+                    <h2>Why the current slowdown in inflation matters</h2>
+
+                    <p>
+                        Inflation does not need to disappear completely before it begins to improve daily life. A
+                        slowdown can already reduce uncertainty. For market traders, it means pricing decisions become
+                        easier. For employers, it means salary expectations and procurement forecasts can be handled
+                        with a little more predictability. For consumers, it means some relief from the constant fear
+                        that the cost of essentials will jump sharply again in the next few weeks.
+                    </p>
+
+                    <p>
+                        Economists following the latest numbers say the broader message is that recent fiscal
+                        adjustments, monetary tightening, and exchange-rate stabilization efforts may finally be feeding
+                        into the real economy. Some of the pain caused by these measures was intense, particularly in
+                        the short term, but the policy argument was always that temporary instability would eventually
+                        create a more sustainable path.
+                    </p>
+
+                    <blockquote>
+                        The improvement is still fragile, but it is meaningful. Businesses do not need perfection before
+                        they respond positively. They often just need signs that volatility is no longer getting worse.
+                    </blockquote>
+
+                    <p>
+                        That may explain why banks have reported stronger performance, why some investors are paying
+                        closer attention to opportunities again, and why several companies are beginning to speak more
+                        confidently about expansion, hiring, or capital deployment in the quarters ahead.
+                    </p>
+
+                    <h2>What businesses are experiencing on the ground</h2>
+
+                    <p>
+                        Across sectors, the most common response from operators is not celebration, but cautious relief.
+                        Many still face high operating costs. Power, logistics, imported inputs, and interest rates
+                        remain major issues. But what is changing is the speed of disruption. When the environment
+                        becomes slightly more stable, even if still expensive, businesses can adjust more rationally.
+                    </p>
+
+                    <p>
+                        Retailers are reviewing inventory cycles with less panic. Small and medium-sized enterprises are
+                        reevaluating whether they can hold prices more consistently. Financial institutions are
+                        reporting stronger demand conditions in some areas, and business owners say customers are
+                        beginning to make more deliberate purchasing decisions rather than waiting indefinitely in fear
+                        of another wave of price shocks.
+                    </p>
+
+                    <p>
+                        This also connects directly to the broader business stories highlighted on The Click Report
+                        homepage. The stronger Q1 bank performance story, for example, reflects the same climate of
+                        recovering activity. Likewise, the rise in startup funding interest can be understood in part
+                        through improving macroeconomic sentiment. Capital tends to move where predictability begins to
+                        return.
+                    </p>
+
+                    <h2>Household pressure is easing, but not gone</h2>
+
+                    <p>
+                        Any conversation about recovery must remain grounded in daily reality. Many families are still
+                        dealing with the aftereffects of prolonged cost pressure. Food affordability remains a major
+                        issue for lower- and middle-income households, and wage growth has not matched the strain people
+                        have experienced.
+                    </p>
+
+                    <p>
+                        For that reason, analysts warn against overstating the improvement. A slowdown in inflation is
+                        not the same as a complete reversal in hardship. What it does mean is that the most severe pace
+                        of deterioration may be beginning to ease, and that is still economically important. It creates
+                        the possibility for further stabilization if policy discipline is maintained and supply-side
+                        conditions improve.
+                    </p>
+
+                    <blockquote>
+                        Recovery headlines only matter when they eventually translate into real household relief. That
+                        remains the test the economy has yet to fully pass.
+                    </blockquote>
+
+                    <h2>Banking, markets, and investor confidence</h2>
+
+                    <p>
+                        One of the clearest early signs of stabilization appears in financial behavior. Banks tend to
+                        respond quickly to improved business movement, and investors monitor inflation closely because
+                        it influences consumer demand, interest-rate outlook, and currency expectations. A slower
+                        inflation environment can improve the tone of lending, portfolio planning, and corporate
+                        expansion.
+                    </p>
+
+                    <p>
+                        The stronger business and banking headlines seen across the site are therefore not isolated
+                        stories. They form part of the same developing narrative. If inflation slows and exchange
+                        conditions settle, then businesses can forecast better, banks can allocate capital with more
+                        confidence, and investors may become more willing to back long-term plays rather than just
+                        defensive positioning.
+                    </p>
+
+                    <p>
+                        That said, much depends on consistency. A temporary pause is different from a durable trend. If
+                        policy messaging becomes uncertain again or if external shocks such as energy price spikes
+                        intensify, confidence could weaken quickly. This is why many analysts continue to describe the
+                        current moment as promising, but fragile.
+                    </p>
+
+                    <h2>The bigger outlook for the months ahead</h2>
+
+                    <p>
+                        The most realistic reading of current conditions is that Nigeria may be moving from acute
+                        instability into cautious stabilization. That is a meaningful transition. It does not solve deep
+                        structural problems overnight, but it creates a better environment for businesses, households,
+                        lenders, and policymakers to make more informed decisions.
+                    </p>
+
+                    <p>
+                        If inflation continues to moderate, the pressure on everyday transactions could ease further. If
+                        that happens alongside better supply conditions, stronger business output, and continued market
+                        confidence, the country may begin to see a broader recovery narrative take shape beyond
+                        headlines.
+                    </p>
+
+                    <p>
+                        For now, the most important signal is this: the conversation has shifted from whether conditions
+                        are still deteriorating to whether improvement can be sustained. That alone marks a major change
+                        from the mood that dominated the economy in earlier months.
+                    </p>
+
+                    <div class="article-audio">
+                        <h3>Audio Version of This Story</h3>
+                        <p>Use this section for your narrated business brief or podcast version of the article.</p>
+                        <audio controls>
+                            <source src="" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </article>
+
+                <section class="tags-card">
+                    <div class="section-title">Story Tags</div>
+                    <div class="tag-list">
+                        <a href="#" class="tag-link">Nigeria Economy</a>
+                        <a href="#" class="tag-link">Inflation</a>
+                        <a href="#" class="tag-link">Business News</a>
+                        <a href="#" class="tag-link">Banking</a>
+                        <a href="#" class="tag-link">Markets</a>
+                        <a href="#" class="tag-link">Fiscal Reforms</a>
+                    </div>
+                </section>
+
+                <section class="author-card">
+                    <div class="section-title">About the Author</div>
+                    <div class="author-card-inner">
+                        <div class="author-avatar">CR</div>
+                        <div class="author-info">
+                            <h3>The Click Report Editorial Desk</h3>
+                            <p>
+                                The editorial team covers business, politics, technology, sports, and culture with a
+                                focus on clarity, strong storytelling, and relevant analysis for African and global
+                                audiences.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="related-card">
+                    <div class="section-title">Related Stories</div>
+
+                    <div class="related-grid">
+                        <article class="related-item">
+                            <div class="related-thumb">
+                                <img src="https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1000&q=80"
+                                    alt="Banks report strong profits">
+                            </div>
+                            <div class="related-body">
+                                <h4>Banks Report Strong Q1 Profits as Lending Activity Improves</h4>
+                                <p>Financial institutions post stronger numbers as market conditions stabilize.</p>
+                                <div class="mini-meta">5 mins read • Business</div>
+                            </div>
+                        </article>
+
+                        <article class="related-item">
+                            <div class="related-thumb">
+                                <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1000&q=80"
+                                    alt="Energy pressure">
+                            </div>
+                            <div class="related-body">
+                                <h4>Europe Faces New Energy Pressure as Supply Concerns Return</h4>
+                                <p>Volatility in energy markets remains one of the biggest external risks to confidence.
+                                </p>
+                                <div class="mini-meta">6 mins read • Energy</div>
+                            </div>
+                        </article>
+
+                        <article class="related-item">
+                            <div class="related-thumb">
+                                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80"
+                                    alt="AI startup funding">
+                            </div>
+                            <div class="related-body">
+                                <h4>AI Startups Attract Major Funding in New Innovation Wave</h4>
+                                <p>Investor appetite grows as digital infrastructure stories gain momentum.</p>
+                                <div class="mini-meta">7 mins read • Technology</div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+            </div>
+
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <div class="sidebar-title">Trending Now</div>
+
+                    <div class="trending-list">
+                        <a href="#" class="trending-item">
+                            <div class="trend-num">1</div>
+                            <div>
+                                <h4>Arsenal Extend Lead at Top of Premier League</h4>
+                                <p>The sports story still dominating conversation across fans and analysts.</p>
+                            </div>
+                        </a>
+
+                        <a href="#" class="trending-item">
+                            <div class="trend-num">2</div>
+                            <div>
+                                <h4>Tech Giants Race to Develop Next-Gen AI</h4>
+                                <p>Competition intensifies around chips, models, and commercial rollout.</p>
+                            </div>
+                        </a>
+
+                        <a href="#" class="trending-item">
+                            <div class="trend-num">3</div>
+                            <div>
+                                <h4>Inside Africa’s Fastest Growing Startups</h4>
+                                <p>Capital, expansion, and market opportunity continue to attract interest.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <div class="sidebar-title">Quick Facts</div>
+
+                    <div class="quick-facts">
+                        <div class="fact-item">
+                            <strong>Main Theme</strong>
+                            <span>Inflation slowdown and economic stabilization.</span>
+                        </div>
+                        <div class="fact-item">
+                            <strong>Key Sectors Affected</strong>
+                            <span>Banking, trade, households, startups, and market confidence.</span>
+                        </div>
+                        <div class="fact-item">
+                            <strong>Editorial View</strong>
+                            <span>Recovery signals are promising, but still fragile.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card newsletter">
+                    <h3>Stay Updated</h3>
+                    <p>Subscribe for top headlines, weekly business analysis, and audio brief updates.</p>
+                    <form id="newsletterForm">
+                        <input type="email" id="emailInput" placeholder="Enter your email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div class="socials">
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="Twitter">x</a>
+                <a href="#" aria-label="YouTube">▶</a>
+                <a href="#" aria-label="Pinterest">p</a>
+                <a href="#" aria-label="Instagram">◎</a>
+            </div>
+            <p class="footer-note">© 2026 The Click Report - All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="floating-audio-panel" id="audioPanel">
+        <div class="floating-audio-head">
+            <h4>Audio Brief</h4>
+            <button class="floating-audio-close" id="audioClose">&times;</button>
+        </div>
+        <div class="floating-audio-body">
+            <p>Listen to the latest top stories and editorial summary.</p>
+            <audio controls>
+                <source src="" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const mobileDrawer = document.getElementById("mobileDrawer");
+        const drawerOverlay = document.getElementById("drawerOverlay");
+        const drawerClose = document.getElementById("drawerClose");
+
+        function openDrawer() {
+            mobileDrawer.classList.add("open");
+            drawerOverlay.classList.add("show");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeDrawer() {
+            mobileDrawer.classList.remove("open");
+            drawerOverlay.classList.remove("show");
+            document.body.style.overflow = "";
+        }
+
+        menuBtn.addEventListener("click", openDrawer);
+        drawerClose.addEventListener("click", closeDrawer);
+        drawerOverlay.addEventListener("click", closeDrawer);
+
+        const audioToggle = document.getElementById("audioToggle");
+        const audioPanel = document.getElementById("audioPanel");
+        const audioClose = document.getElementById("audioClose");
+        const listenArticleBtn = document.getElementById("listenArticleBtn");
+
+        audioToggle.addEventListener("click", () => {
+            audioPanel.classList.toggle("show");
+        });
+
+        listenArticleBtn.addEventListener("click", () => {
+            audioPanel.classList.add("show");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        audioClose.addEventListener("click", () => {
+            audioPanel.classList.remove("show");
+        });
+
+        const newsletterForm = document.getElementById("newsletterForm");
+        const emailInput = document.getElementById("emailInput");
+
+        newsletterForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const email = emailInput.value.trim();
+
+            if (!email) {
+                alert("Please enter your email address.");
+                return;
+            }
+
+            alert("Subscription successful for: " + email);
+            emailInput.value = "";
+        });
+
+        const articleContent = document.getElementById("articleContent");
+        const increaseText = document.getElementById("increaseText");
+        const decreaseText = document.getElementById("decreaseText");
+
+        let currentFontSize = 1.03;
+
+        increaseText.addEventListener("click", () => {
+            if (currentFontSize < 1.22) {
+                currentFontSize += 0.03;
+                articleContent.querySelectorAll("p").forEach(p => {
+                    p.style.fontSize = currentFontSize + "rem";
+                });
+            }
+        });
+
+        decreaseText.addEventListener("click", () => {
+            if (currentFontSize > 0.92) {
+                currentFontSize -= 0.03;
+                articleContent.querySelectorAll("p").forEach(p => {
+                    p.style.fontSize = currentFontSize + "rem";
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
